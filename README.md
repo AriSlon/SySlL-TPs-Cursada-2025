@@ -19,32 +19,32 @@ Repositorio académico personal correspondiente a la materia **Sintaxis y Semán
    - **Integrante 1**
      - **Nombre:** Roger
      - **Apellido:** Caceres
-     - **Legajo:**
-     - **Usuario GitHub:**
+     - **Legajo:** 204.742-1
+     - **Usuario GitHub:** roger-caceres10
        
    - **Integrante 2**
      - **Nombre:** Juan
      - **Apellido:** Cony
-     - **Legajo:**
-     - **Usuario GitHub:**
+     - **Legajo:** 220.804-0
+     - **Usuario GitHub:** JuanDiegoCony
        
    - **Integrante 3**
      - **Nombre:** Francisco
      - **Apellido:** Garcia Arraya
-     - **Legajo:**
+     - **Legajo:** 220.821-0
      - **Usuario GitHub:** FGarciaAraya
        
    - **Integrante 4**
      - **Nombre:** Tomas
      - **Apellido:** Rimasa
-     - **Legajo:**
+     - **Legajo:** 222.640-6
      - **Usuario GitHub:** TomasRimasa
        
    - **Integrante 5**
      - **Nombre:** Joaquin
      - **Apellido:** Santa Cruz
-     - **Legajo:**
-     - **Usuario GitHub:**
+     - **Legajo:** 220.878-7
+     - **Usuario GitHub:** Joaquinsanta
        
    - **Integrante 6**
      - **Nombre:** Ariel
