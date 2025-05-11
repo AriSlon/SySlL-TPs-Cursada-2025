@@ -1,8 +1,40 @@
 # Equipo 06
 ## Autores
-* Francisco García araya
-  * **Legajo:** 220.821-0
-  * **Usuario:** FGarciaAraya
+   - **Integrante 1**
+     - **Nombre:** Roger
+     - **Apellido:** Caceres
+     - **Legajo:**
+     - **Usuario GitHub:**
+       
+   - **Integrante 2**
+     - **Nombre:** Juan
+     - **Apellido:** Cony
+     - **Legajo:**
+     - **Usuario GitHub:**
+       
+   - **Integrante 3**
+     - **Nombre:** Francisco
+     - **Apellido:** Garcia Arraya
+     - **Legajo:** 220.821-0
+     - **Usuario GitHub:** FGarciaAraya
+       
+   - **Integrante 4**
+     - **Nombre:** Tomas
+     - **Apellido:** Rimasa
+     - **Legajo:**
+     - **Usuario GitHub:** TomasRimasa
+       
+   - **Integrante 5**
+     - **Nombre:** Joaquin
+     - **Apellido:** Santa Cruz
+     - **Legajo:**
+     - **Usuario GitHub:**
+       
+   - **Integrante 6**
+     - **Nombre:** Ariel
+     - **Apellido:** Slonimsqui   
+     - **Legajo:** 222.715-0
+     - **Usuario GitHub:** AriSlon
 
 # TP 01 Fases de la Traducción y Errores
 
