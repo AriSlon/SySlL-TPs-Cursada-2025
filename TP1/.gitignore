@@ -1,8 +1,0 @@
-# Ignorar archivos binarios y temporales
-*.exe
-*.o
-*.i
-*.s
-
-# Ignorar configuración de VS Code
-.vscode/

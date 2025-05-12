@@ -23,7 +23,7 @@ Repositorio académico personal correspondiente a la materia **Sintaxis y Semán
      - **Usuario GitHub:** roger-caceres10
        
    - **Integrante 2**
-     - **Nombre:** Juan
+     - **Nombre:** Juan Diego
      - **Apellido:** Cony
      - **Legajo:** 220.804-0
      - **Usuario GitHub:** JuanDiegoCony
