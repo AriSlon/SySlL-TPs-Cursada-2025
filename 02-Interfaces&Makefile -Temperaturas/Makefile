@@ -14,7 +14,6 @@ TablasDeConversion.o : Conversion.h TablasDeConversion.c
 
 run : Conversion 
 	./Conversion
-	@make clean
 
 clean :
 	@rm -f Conversion.o ConversionTest.o TablasDeConversion.o Conversion.exe
