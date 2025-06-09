@@ -14,8 +14,6 @@ PrintFila.
 Considere el uso de punteros a función.
 */
 
-
-
 void PrintFila(double primerFloat, double segundoFloat){
     printf("|---------------------------------------|\n");
     printf("|  % -16.8f | % -16.8f  |\n", primerFloat, segundoFloat);
@@ -23,15 +21,15 @@ void PrintFila(double primerFloat, double segundoFloat){
 
 void PrintFilas(double (*SegundoNum)(double) ,const long int inicio, const long int fin, const long int paso){
     for(double i = inicio; i < fin; i += paso)
-        PrintFila((float)i, SegundoNum((float)i));
+        PrintFila(i, SegundoNum(i));
 }
 
 void PrintTablaFahrenheit(const long int inicio, const long int fin, const long int step){
-    PrintFilas(GetFahrFromCelsius, inicio, fin, step);
+    PrintFilas(Fahrenheit, inicio, fin, step);
 }
 
 void PrintTablaCelsius(const long int inicio, const long int fin, const long int step){
-    PrintFilas(GetCelciusFromFahr, inicio, fin, step);
+    PrintFilas(Celsius, inicio, fin, step);
 }
 
 void PrintTablas(const long int inicio, const long int fin, const long int step){
@@ -47,4 +45,3 @@ void PrintTablas(const long int inicio, const long int fin, const long int step)
     PrintTablaFahrenheit(inicio, fin, step);
     printf(" --------------------------------------- \n");
 }
-
