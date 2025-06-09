@@ -14,10 +14,10 @@ bool comparador(double a, double b, double epsilon){
 }
 
 double analizarCel(double num){
-    return GetCelciusFromFahr(GetFahrFromCelsius(num));
+    return Celsius(Fahrenheit(num));
 }
 double analizarFahr(double num){
-    return GetFahrFromCelsius(GetCelciusFromFahr(num));
+    return Fahrenheit(Celsius(num));
 }
 
 void correrPruebas(){
