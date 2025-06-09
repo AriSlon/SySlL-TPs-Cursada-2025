@@ -7,9 +7,9 @@
 
 void correrPruebas();
 
-double GetFahrFromCelsius(double f);
+double Fahrenheit(double f);
 
-double GetCelciusFromFahr(double c);
+double Celsius(double c);
 
 void PrintTablas(const long int inicio, const long int fin, const long int step);
 
