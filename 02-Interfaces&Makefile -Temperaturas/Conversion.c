@@ -3,11 +3,11 @@
 const double conversorFarhACel = 5.0l/9.0l;
 const double conversorCelAFarh = 9.0l/5.0l;
 
-double GetFahrFromCelsius(double f){
+double Fahrenheit(double f){
     return conversorFarhACel * (f - 32.0l);
 }
 
-double GetCelciusFromFahr(double c){
+double Celsius(double c){
     return (c * conversorCelAFarh) + 32.0l;
 }
 
