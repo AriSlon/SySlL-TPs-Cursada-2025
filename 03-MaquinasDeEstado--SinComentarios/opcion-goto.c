@@ -102,6 +102,7 @@ POSIBLE_COMENTARIO:
             putchar(' ');
             goto COMENTARIO_MULTILINEA;
         default:
+            putchar('/');
             putchar(caracter);
             goto FUERA;
     }

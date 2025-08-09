@@ -138,6 +138,7 @@ void POSIBLE_COMENTARIO(int* caracter){
             COMENTARIO_MULTILINEA(caracter);
             return;
         default:
+            putchar('/');
             putchar(*caracter);
             FUERA(caracter);
             return;
