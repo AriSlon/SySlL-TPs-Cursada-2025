@@ -1,23 +1,5 @@
 // IMPLEMENTACION CON GOTO
 #include <stdio.h>
-/*
-enum estados{
-    INICIO,
-    FIN,
-    FUERA,
-
-    // relaciondos a texto
-    STRING,
-    CARACTER,
-    SECUENCIA_ESCAPE_CARACTER,
-    SECUENCIA_ESCAPE_STRING,
-    
-    // relacionados a comentarios
-    POSIBLE_COMENTARIO,
-    COMENTARIO_MULTILINEA,
-    COMENTARIO_UNA_LINEA,
-    POSIBLE_CIERRE_MULTILINEA,
-};*/
 
 int main(){
     int caracter;
