@@ -59,4 +59,30 @@ implementaciones.
 - Diseñar el archivo Makefile para que construya una, otra o ambas implementaciones, y para que ejecute las pruebas.
 
 ## Resolución
+### Trabajo en sí
+Diseñamos la maquina de estados de forma teorica, hicimos el digrafo de los estados con sus respectivas transiciones y especificamos la maquina.
+Definimos el automata mediante la 5-upla:
+
+Q = {Inicio, Fuera, String, Secuencia escape string, Posible comentario, Comentario multilínea, Posible cierre de comentario multilínea, Comentario una línea, Fin+, Caracter, Secuencia escape carácter}
+
+$\Sigma$ = ASCII
+
+$Q_0 \in Q$ = {Inicio}
+
+$F \in Q$ = {Fin+}
+
+$T: Q \times \Sigma \to Q$ es la función de transiciones definida en la siguiente tabla:
+
+
+### Implementacion 1: Funciones
+Esta primer implementacion del automata tiene una vision funcional, en la que cada estado esta representado en una funcion.
+
+### Implementacion 2: GOTO
+La segunda implementacion desarollada fue la otientada al GOTO, una instrucción que se utiliza para transferir el control del programa a una ubicación específica, identificada por una etiqueta, dentro del mismo bloque de código. 
+
+### Make
+
+### Test
+
+### Conclusiones 
 
