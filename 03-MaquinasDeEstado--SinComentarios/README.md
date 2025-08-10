@@ -45,16 +45,6 @@
   - Implementar dos versiones. 
   - informar cual es la más eficiente mediante un benchmark.
 
-### Temas
-  - Fases de traducción. 
-  - Preprocesamiento.
-  - Compilación.
-  - Ensamblado.
-  - Vinculación (Link).
-  - Errores en cada fase.
-  - Compilación separada.
-
-
 ### Restricciones
 - Primero diseñar y especificar la máquina de estado y luego derivar dos
 implementaciones.
