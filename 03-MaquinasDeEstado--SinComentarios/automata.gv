@@ -6,8 +6,8 @@ digraph extractor_de_comentarios {
 	node [ shape = circle, width = 2.0, fontsize=20];
 	
 	inicio 		[label = "-Inicio /\n get(char)" ]
-	fin			[label = "Fin+ /\n get(char)" ]
-	fuera		[label = "Fuera /\n Ø" ]
+	fin			[label = "Fin+ /\n Ø" ]
+	fuera		[label = "Fuera /\n get(char)" ]
 
 	string		[label = "String /\n get(char)" ]
 	caracter	[label = "Caracter /\n get(char)" ]
