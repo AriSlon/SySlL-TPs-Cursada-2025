@@ -134,12 +134,12 @@ Esta primer implementacion del automata cada estado esta implementado como una f
 La segunda implementacion desarollada fue la otientada al GOTO, una instrucción que se utiliza para transferir el control del programa a una ubicación específica. Estas ubicaciones son los mismos estados que son definidos como una etiqueta. En esta version se llama a la función main, lo cual evita la sobrecarga al llamar varias funciones, pero resulta menos estructurado.
 
 ### Make
-En el make definimos 5 funciones, las cuales son
-funciones: se encarga de compilar la implementacion funcional en RemoveComments
-goto:      se encarga de compilar la implementacion de goto   en RemoveComments
-automata:  se ejecuta la funcion de dot que grafica el autómata creado en un archivo .svg
-benchmark: esta funcion se explica en Test
-clean:     elimina el ejecutable, archivos de resultado de benchmark y el grafico
+En el make definimos 5 funciones, las cuales son  
+`funciones`: se encarga de compilar la implementacion funcional en RemoveComments  
+`goto`:      se encarga de compilar la implementacion de goto   en RemoveComments  
+`automata`:  se ejecuta la funcion de dot que grafica el autómata creado en un archivo .svg  
+`benchmark`: esta funcion se explica en Test  
+`clean`:     elimina el ejecutable, archivos de resultado de benchmark y el grafico  
 
 ### Test
 El test de velocidad de ambos se puede realizar ejecutando `make benchmark` el cual mediante bash se encargara de compilar ambas funciones, guardar el tiempo actual (mediante `date +%s%3N`, que regista el tiempo en ms) ejecuta `./RemoveComments < test.c > resultado-funciones.c` guarda en otra variable el tiempo e imprime la diferencia entre el tiempo mas nuevo y el mas viejo para saber cuanto tardó cada implementación 
