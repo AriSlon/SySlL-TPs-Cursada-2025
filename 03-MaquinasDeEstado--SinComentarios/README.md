@@ -112,10 +112,10 @@ $\lambda: Q \times \Sigma \to \Gamma$ es la función de salida definida en la ta
 
 
 ### Implementacion 1: Funciones
-Esta primer implementacion del automata tiene una vision funcional, en la que cada estado esta representado en una funcion.
+Esta primer implementacion del automata cada estado esta implementado como una función independiente (como por ejemplo FUERA(), STRING(), CARACTER()). Cada función lee el caracter, luego con el uso de Switch Case, se decide el proximo estado y se llama a la siguiente función (puede llamarse recursivamente si el estado no cambia). Esta version podría decirse que es más estructurada pero posee el riesgo de desbordar la pila en archivos muy extensos.
 
 ### Implementacion 2: GOTO
-La segunda implementacion desarollada fue la otientada al GOTO, una instrucción que se utiliza para transferir el control del programa a una ubicación específica, identificada por una etiqueta, dentro del mismo bloque de código. 
+La segunda implementacion desarollada fue la otientada al GOTO, una instrucción que se utiliza para transferir el control del programa a una ubicación específica. Estas ubicaciones son los mismos estados que son definidos como una etiqueta. En esta version se llama a la función main, lo cual evita la sobrecarga al llamar varias funciones, pero resulta menos estructurado.
 
 ### Make
 
