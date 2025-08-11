@@ -142,6 +142,8 @@ En el make definimos 5 funciones, las cuales son
 `clean`:     elimina el ejecutable, archivos de resultado de benchmark y el grafico  
 
 ### Test
-El test de velocidad de ambos se puede realizar ejecutando `make benchmark` el cual mediante bash se encargara de compilar ambas funciones, guardar el tiempo actual (mediante `date +%s%3N`, que regista el tiempo en ms) ejecuta `./RemoveComments < test.c > resultado-funciones.c` guarda en otra variable el tiempo e imprime la diferencia entre el tiempo mas nuevo y el mas viejo para saber cuanto tardó cada implementación 
+El test de velocidad de ambos se puede realizar ejecutando `make benchmark` el cual mediante bash se encargara de compilar ambas funciones, guardar el tiempo actual (mediante `date +%s%3N`, que regista el tiempo en ms) ejecuta `./RemoveComments < test.c > resultado-{implementacion}.c` guarda en otra variable el tiempo e imprime la diferencia entre el tiempo mas nuevo y el mas viejo para saber cuanto tardó cada implementación 
 
 ### Conclusiones 
+Realizamos las pruebas notamos que en promedio ambas implementaciones suelen tardar lo mismo, aunque hay veces donde una o la otra pueden llegar a tardar mucho mas que la otra, pero en general como dijimos, suelen tardar lo mismo.  
+La implementacion funcional tiene un límite máximo de caracteres que puede imprimir, haciendo pruebas (dumplicando el tamaño de `test.c`, llegando a las 1595 lineas) notamos que la funcion imprime únicamente 969 lineas de codigo, parando abrutamente en medio de un printf, sin indicar ningun tipo de error, con el tamaño predeterminado del `test.c` no ocurre, por lo que suponemos que es porque llegó al límite del call stack ya implementación con `goto` no tiene este problema.
