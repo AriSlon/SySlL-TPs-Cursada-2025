@@ -52,7 +52,7 @@ implementaciones.
 - Incluir comentarios de una sola línea (//).
 - Considerar las variantes no comunes de literales carácter y de literales cadenas que son parte del estándar de C.
 - Diseñar el programa para que pueda invocarse de la siguiente manera: RemoveComments < Test.c > NoComments.c 
--  Ninguna de las implementaciones debe ser la Implementación #1: estado como variable y transiciones con selección estructurada.
+- Ninguna de las implementaciones debe ser la Implementación #1: estado como variable y transiciones con selección estructurada.
 - Indicar para la implementación cómo se representan los estados y cómo las transiciones.
 - Respetar la máquina de estado especificada, en cada implementación utilizar los mismos nombres de estado y cantidad de transiciones.
 - En el caso que sea necesario, utilizar enum, y no define.
@@ -128,22 +128,26 @@ $\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un 
 | fin         | Ø          |
 
 ### Implementacion 1: Funciones
-Esta primer implementacion del automata cada estado esta implementado como una función independiente (como por ejemplo FUERA(), STRING(), CARACTER()). Cada función lee el caracter, luego con el uso de Switch Case, se decide el proximo estado y se llama a la siguiente función (puede llamarse recursivamente si el estado no cambia). Esta version podría decirse que es más estructurada pero posee el riesgo de desbordar la pila en archivos muy extensos.
+En esta primer implementacion desarrollada del automata, cada estado esta llevado a la práctica como una función independiente (como por ejemplo FUERA(), STRING(), CARACTER()). Cada función lee el caracter, luego con el uso de Switch Case, se decide el proximo estado y se llama a la siguiente función (puede llamarse recursivamente si el estado no cambia). Esta version podría decirse que es más estructurada pero posee el riesgo de desbordar la pila en archivos muy extensos.
+*Estados*: Funciones. 
+*Transiciones*: Selección estructurada.
 
 ### Implementacion 2: GOTO
-La segunda implementacion desarollada fue la otientada al GOTO, una instrucción que se utiliza para transferir el control del programa a una ubicación específica. Estas ubicaciones son los mismos estados que son definidos como una etiqueta. En esta version se llama a la función main, lo cual evita la sobrecarga al llamar varias funciones, pero resulta menos estructurado.
+La segunda implementacion desarollada fue la orientada al GOTO, una instrucción que se utiliza para transferir el control del programa a una ubicación específica. Estas ubicaciones son los mismos estados que son definidos como una etiqueta. En esta version se llama a la función main, lo cual evita la sobrecarga al llamar varias funciones, pero resulta menos estructurado.
+*Estados*: Etiquetas. 
+*Transiciones*: Selección estructurada.
 
 ### Make
 En el make definimos 5 funciones, las cuales son  
-`funciones`: se encarga de compilar la implementacion funcional en RemoveComments  
-`goto`:      se encarga de compilar la implementacion de goto   en RemoveComments  
-`automata`:  se ejecuta la funcion de dot que grafica el autómata creado en un archivo .svg  
-`benchmark`: esta funcion se explica en Test  
-`clean`:     elimina el ejecutable, archivos de resultado de benchmark y el grafico  
+`funciones`: se encarga de compilar la implementacion funcional en RemoveComments.  
+`goto`:      se encarga de compilar la implementacion de goto   en RemoveComments.  
+`automata`:  se ejecuta la funcion de dot que grafica el autómata creado en un archivo .svg.  
+`benchmark`: esta funcion se explica en Test.  
+`clean`:     elimina el ejecutable, archivos de resultado de benchmark y el grafico.  
 
 ### Test
-El test de velocidad de ambos se puede realizar ejecutando `make benchmark` el cual mediante bash se encargara de compilar ambas funciones, guardar el tiempo actual (mediante `date +%s%3N`, que regista el tiempo en ms) ejecuta `./RemoveComments < test.c > resultado-{implementacion}.c` guarda en otra variable el tiempo e imprime la diferencia entre el tiempo mas nuevo y el mas viejo para saber cuanto tardó cada implementación 
+El test de velocidad de ambos se puede realizar ejecutando `make benchmark` el cual mediante bash se encargara de compilar ambas funciones, guardar el tiempo actual (mediante `date +%s%3N`, que regista el tiempo en ms) ejecuta `./RemoveComments < test.c > resultado-{implementacion}.c` guarda en otra variable el tiempo e imprime la diferencia entre el tiempo mas nuevo y el mas viejo para saber cuanto tardó cada implementación.
 
 ### Conclusiones 
-Realizamos las pruebas notamos que en promedio ambas implementaciones suelen tardar lo mismo, aunque hay veces donde una o la otra pueden llegar a tardar mucho mas que la otra, pero en general como dijimos, suelen tardar lo mismo.  
-La implementacion funcional tiene un límite máximo de caracteres que puede imprimir, haciendo pruebas (dumplicando el tamaño de `test.c`, llegando a las 1595 lineas) notamos que la funcion imprime únicamente 969 lineas de codigo, parando abrutamente en medio de un printf, sin indicar ningun tipo de error, con el tamaño predeterminado del `test.c` no ocurre, por lo que suponemos que es porque llegó al límite del call stack ya implementación con `goto` no tiene este problema.
+Realizamos las pruebas, y notamos que en promedio ambas implementaciones suelen tardar lo mismo, aunque hay veces donde una u otra pueden llegar a tardar mucho mas que la otra, pero en general, como dijimos, suelen tardar lo mismo.  
+La implementacion funcional tiene un límite máximo de caracteres que puede imprimir, haciendo pruebas (duplicando el tamaño de `test.c`, llegando a las 1595 lineas) notamos que la funcion imprime únicamente 969 lineas de codigo, parando abrutamente en medio de un printf, sin indicar ningun tipo de error. Esta sitaucion con el tamaño predeterminado del `test.c` no ocurre, por lo que suponemos que se desencadena debido a llegar al límite del call stack, ya que la implementación con `goto` no tiene este problema.
