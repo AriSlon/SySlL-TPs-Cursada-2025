@@ -79,7 +79,7 @@ $\lambda: Q \times \Sigma_O \to \Gamma$ es la función de salida definida en la 
 
 $\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un estado definida en la tabla 3
 
-## Tabla 1: Transiciónes $\Sigma: Q \times \Sigma \to Q$ (estado siguiente)
+## Tabla 1: Transiciónes $\Sigma: Q \times \Sigma_I \to Q$ (estado siguiente)
 
 | Estado      | ASCII - { /, ", ', EOF, *, \n, \ } | /           | "           | '           | EOF         | *           | \n          | \           |
 |-------------|------------------------------------|-------------|-------------|-------------|-------------|-------------|------------ |-------------|
@@ -95,7 +95,7 @@ $\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un 
 | posCierre   | comentMulti                        | fuera       | comentMulti | comentMulti | - | comentMulti | comentMulti | comentMulti |
 | fin         | -                                  | -           | -           | -           | -           | -           | -           | -           |
 
-## Tabla 2: Acciones $\delta: Q \to \Sigma$
+## Tabla 2: Acciones $\lambda: Q \times \Sigma \to \Sigma_O$ 
 
 | Estado      | ASCII - { /, ", ', EOF } | /          | "          | '          | EOF        | *          | \n         |
 |-------------|---------------------------|------------|------------|------------|------------|------------|------------|
@@ -111,7 +111,7 @@ $\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un 
 | posCierre   | Ø                         | Ø          | -          | -          | -          | -          | -          |
 | fin         | -                         |
 
-## Tabla 3: Entradas $\lambda: Q \times \Sigma \to \Gamma$ 
+## Tabla 3: Entradas $\delta: Q \to \Sigma_O$
 
 | Estado      | $\Sigma_O$ | 
 |-------------|------------|
