@@ -63,15 +63,52 @@ implementaciones.
 Diseñamos la maquina de estados de forma teorica, hicimos el digrafo de los estados con sus respectivas transiciones y especificamos la maquina.
 Definimos el automata mediante la 5-upla:
 
-Q = {Inicio, Fuera, String, Secuencia escape string, Posible comentario, Comentario multilínea, Posible cierre de comentario multilínea, Comentario una línea, Fin+, Caracter, Secuencia escape carácter}
+Q = {inicio, fuera, string, caracter, secEscCar, secEscStr, posComent, comentMulti, comentUna, posCierre, fin}
 
-$\Sigma$ = ASCII
+$\Sigma_I$ = {/, ", ′, ∗, \, EOF, n, otros} (Siendo otros = ASCII-{/, ", ′, ∗, \, EOF, \n})
 
-$Q_0 \in Q$ = {Inicio}
+$\Sigma_O$ = {put(char), put(/), put(n), ∅}
 
-$F \in Q$ = {Fin+}
+$Q_0 \in Q$ = {inicio}
 
-$T: Q \times \Sigma \to Q$ es la función de transiciones definida en la siguiente tabla:
+$F \in Q$ = {fin}
+
+$\Sigma: Q \times \Sigma \to Q$ es la función de transiciones definida en la tabla 1:
+
+$\lambda: Q \times \Sigma \to \Gamma$ es la función de salida definida en la tabla 2:
+
+## Tabla 1: Transiciónes $\Sigma: Q \times \Sigma \to Q$ (estado siguiente)
+
+| Estado      | ASCII - { /, ", ', EOF, *, \n, \ } | /           | "           | '           | EOF         | *           | \n          | \           |
+|-------------|------------------------------------|-------------|-------------|-------------|-------------|-------------|------------ |-------------|
+| inicio      | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | -           |
+| fuera       | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | -           |
+| posComent   | fuera                              | comentUna   | fuera       | fuera       | fuera       | comentMulti | fuera       | -           |
+| string      | string                             | string      | fuera       | string      | string      | string      | string      | secEscStr   |
+| caracter    | caracter                           | caracter    | caracter    | fuera       | caracter    | caracter    | caracter    | secEscCar   |
+| secEscCar   | caracter                           | caracter    | caracter    | caracter    | caracter    | caracter    | caracter    | caracter    |
+| secEscStr   | string                             | string      | string      | string      | string      | string      | string      | string      |
+| comentUna   | comentUna                          | comentUna   | comentUna   | comentUna   | fin         | comentUna   | fuera       | comentUna   |
+| comentMulti | comentMulti                        | comentMulti | comentMulti | comentMulti | comentMulti | posCierre   | comentMulti | comentMulti |
+| posCierre   | comentMulti                        | fuera       | comentMulti | comentMulti | comentMulti | comentMulti | comentMulti | comentMulti |
+| fin         | -                                  | -           | -           | -           | -           | -           | -           | -           |
+
+## Tabla 2: Salidas $\lambda: Q \times \Sigma \to \Gamma$ 
+
+(HAY QUE REVISARLA)
+| Estado      | ASCII - { /, ", ', EOF } | /          | "          | '          | EOF        | *          | \n         |
+|-------------|---------------------------|------------|------------|------------|------------|------------|------------|
+| inicio      | put(char)                 | Ø          | put(char)  | put(char)  | Ø          | -          | -          |
+| fuera       | put(char)                 | put(\n)    | put(char)  | put(char)  | Ø          | -          | -          |
+| posComent   | put(/), put(char)         | Ø          | -          | -          | -          | Ø          | -          |
+| string      | put(char)                 | -          | put(char)  | -          | -          | -          | put(char)  |
+| caracter    | put(char)                 | -          | -          | put(char)  | -          | -          | put(char)  |
+| secEscCar   | put(char)                 | -          | -          | -          | -          | -          | -          |
+| secEscStr   | put(char)                 | -          | -          | -          | -          | -          | -          |
+| comentUna   | Ø                         | -          | -          | -          | Ø          | -          | -          |
+| comentMulti | Ø                         | -          | -          | -          | -          | Ø          | -          |
+| posCierre   | Ø                         | Ø          | -          | -          | -          | -          | -          |
+| fin         | -                         | -          | -          | -          | -          | -          | -          |
 
 
 ### Implementacion 1: Funciones
