@@ -65,37 +65,38 @@ Definimos el automata mediante la 5-upla:
 
 Q = {inicio, fuera, string, caracter, secEscCar, secEscStr, posComent, comentMulti, comentUna, posCierre, fin}
 
-$\Sigma_I$ = {/, ", ′, ∗, \, EOF, n, otros} (Siendo otros = ASCII-{/, ", ′, ∗, \, EOF, \n})
+$\Sigma_I$ = {/, ", ′, ∗, \\, EOF, otros} (Siendo otros = ASCII-{/, ", ′, ∗, \\, EOF})
 
-$\Sigma_O$ = {put(char), put(/), put(n), ∅}
+$\Sigma_O$ = {get(char), put(char), put(/), put(\n), ∅}, char \in ASCII
 
 $Q_0 \in Q$ = {inicio}
 
 $F \in Q$ = {fin}
 
-$\Sigma: Q \times \Sigma \to Q$ es la función de transiciones definida en la tabla 1:
+$\Sigma: Q \times \Sigma_I \to Q$ es la función de transiciones definida en la tabla 1
 
-$\lambda: Q \times \Sigma \to \Gamma$ es la función de salida definida en la tabla 2:
+$\lambda: Q \times \Sigma_O \to \Gamma$ es la función de salida definida en la tabla 2
+
+$\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un estado definida en la tabla 3
 
 ## Tabla 1: Transiciónes $\Sigma: Q \times \Sigma \to Q$ (estado siguiente)
 
 | Estado      | ASCII - { /, ", ', EOF, *, \n, \ } | /           | "           | '           | EOF         | *           | \n          | \           |
 |-------------|------------------------------------|-------------|-------------|-------------|-------------|-------------|------------ |-------------|
-| inicio      | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | -           |
-| fuera       | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | -           |
-| posComent   | fuera                              | comentUna   | fuera       | fuera       | fuera       | comentMulti | fuera       | -           |
-| string      | string                             | string      | fuera       | string      | string      | string      | string      | secEscStr   |
-| caracter    | caracter                           | caracter    | caracter    | fuera       | caracter    | caracter    | caracter    | secEscCar   |
-| secEscCar   | caracter                           | caracter    | caracter    | caracter    | caracter    | caracter    | caracter    | caracter    |
-| secEscStr   | string                             | string      | string      | string      | string      | string      | string      | string      |
-| comentUna   | comentUna                          | comentUna   | comentUna   | comentUna   | fin         | comentUna   | fuera       | comentUna   |
-| comentMulti | comentMulti                        | comentMulti | comentMulti | comentMulti | comentMulti | posCierre   | comentMulti | comentMulti |
-| posCierre   | comentMulti                        | fuera       | comentMulti | comentMulti | comentMulti | comentMulti | comentMulti | comentMulti |
+| inicio      | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | fuera       |
+| fuera       | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | fuera       |
+| posComent   | fuera                              | comentUna   | fuera       | fuera       | - | comentMulti | fuera       | fuera       |
+| string      | string                             | string      | fuera       | string      | - | string      | string      | secEscStr   |
+| caracter    | caracter                           | caracter    | caracter    | fuera       | - | caracter    | caracter    | secEscCar   |
+| secEscCar   | caracter                           | caracter    | caracter    | caracter    | - | caracter    | caracter    | caracter    |
+| secEscStr   | string                             | string      | string      | string      | - | string      | string      | string      |
+| comentUna   | comentUna                          | comentUna   | comentUna   | comentUna   | - | comentUna   | fuera       | comentUna   |
+| comentMulti | comentMulti                        | comentMulti | comentMulti | comentMulti | - | posCierre   | comentMulti | comentMulti |
+| posCierre   | comentMulti                        | fuera       | comentMulti | comentMulti | - | comentMulti | comentMulti | comentMulti |
 | fin         | -                                  | -           | -           | -           | -           | -           | -           | -           |
 
-## Tabla 2: Salidas $\lambda: Q \times \Sigma \to \Gamma$ 
+## Tabla 2: Acciones $\delta: Q \to \Sigma$
 
-(HAY QUE REVISARLA)
 | Estado      | ASCII - { /, ", ', EOF } | /          | "          | '          | EOF        | *          | \n         |
 |-------------|---------------------------|------------|------------|------------|------------|------------|------------|
 | inicio      | put(char)                 | Ø          | put(char)  | put(char)  | Ø          | -          | -          |
@@ -108,8 +109,23 @@ $\lambda: Q \times \Sigma \to \Gamma$ es la función de salida definida en la ta
 | comentUna   | Ø                         | -          | -          | -          | Ø          | -          | -          |
 | comentMulti | Ø                         | -          | -          | -          | -          | Ø          | -          |
 | posCierre   | Ø                         | Ø          | -          | -          | -          | -          | -          |
-| fin         | -                         | -          | -          | -          | -          | -          | -          |
+| fin         | -                         |
 
+## Tabla 3: Entradas $\lambda: Q \times \Sigma \to \Gamma$ 
+
+| Estado      | $\Sigma_O$ | 
+|-------------|------------|
+| inicio      | get(char)  |
+| fuera       | get(char)  |
+| posComent   | get(char)  |
+| string      | get(char)  |
+| caracter    | get(char)  |
+| secEscCar   | get(char)  |
+| secEscStr   | get(char)  |
+| comentUna   | get(char)  |
+| comentMulti | get(char)  |
+| posCierre   | get(char)  |
+| fin         | Ø          |
 
 ### Implementacion 1: Funciones
 Esta primer implementacion del automata cada estado esta implementado como una función independiente (como por ejemplo FUERA(), STRING(), CARACTER()). Cada función lee el caracter, luego con el uso de Switch Case, se decide el proximo estado y se llama a la siguiente función (puede llamarse recursivamente si el estado no cambia). Esta version podría decirse que es más estructurada pero posee el riesgo de desbordar la pila en archivos muy extensos.
@@ -118,8 +134,14 @@ Esta primer implementacion del automata cada estado esta implementado como una f
 La segunda implementacion desarollada fue la otientada al GOTO, una instrucción que se utiliza para transferir el control del programa a una ubicación específica. Estas ubicaciones son los mismos estados que son definidos como una etiqueta. En esta version se llama a la función main, lo cual evita la sobrecarga al llamar varias funciones, pero resulta menos estructurado.
 
 ### Make
+En el make definimos 5 funciones, las cuales son
+funciones: se encarga de compilar la implementacion funcional en RemoveComments
+goto:      se encarga de compilar la implementacion de goto   en RemoveComments
+automata:  se ejecuta la funcion de dot que grafica el autómata creado en un archivo .svg
+benchmark: esta funcion se explica en Test
+clean:     elimina el ejecutable, archivos de resultado de benchmark y el grafico
 
 ### Test
+El test de velocidad de ambos se puede realizar ejecutando `make benchmark` el cual mediante bash se encargara de compilar ambas funciones, guardar el tiempo actual (mediante `date +%s%3N`, que regista el tiempo en ms) ejecuta `./RemoveComments < test.c > resultado-funciones.c` guarda en otra variable el tiempo e imprime la diferencia entre el tiempo mas nuevo y el mas viejo para saber cuanto tardó cada implementación 
 
 ### Conclusiones 
-
