@@ -85,31 +85,31 @@ $\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un 
 |-------------|------------------------------------|-------------|-------------|-------------|-------------|-------------|------------ |-------------|
 | inicio      | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | fuera       |
 | fuera       | fuera                              | posComent   | string      | caracter    | fin         | fuera       | fuera       | fuera       |
-| posComent   | fuera                              | comentUna   | fuera       | fuera       | - | comentMulti | fuera       | fuera       |
-| string      | string                             | string      | fuera       | string      | - | string      | string      | secEscStr   |
-| caracter    | caracter                           | caracter    | caracter    | fuera       | - | caracter    | caracter    | secEscCar   |
-| secEscCar   | caracter                           | caracter    | caracter    | caracter    | - | caracter    | caracter    | caracter    |
-| secEscStr   | string                             | string      | string      | string      | - | string      | string      | string      |
-| comentUna   | comentUna                          | comentUna   | comentUna   | comentUna   | - | comentUna   | fuera       | comentUna   |
-| comentMulti | comentMulti                        | comentMulti | comentMulti | comentMulti | - | posCierre   | comentMulti | comentMulti |
-| posCierre   | comentMulti                        | fuera       | comentMulti | comentMulti | - | comentMulti | comentMulti | comentMulti |
+| posComent   | fuera                              | comentUna   | fuera       | fuera       | -           | comentMulti | fuera       | fuera       |
+| string      | string                             | string      | fuera       | string      | -           | string      | string      | secEscStr   |
+| caracter    | caracter                           | caracter    | caracter    | fuera       | -           | caracter    | caracter    | secEscCar   |
+| secEscCar   | caracter                           | caracter    | caracter    | caracter    | -           | caracter    | caracter    | caracter    |
+| secEscStr   | string                             | string      | string      | string      | -           | string      | string      | string      |
+| comentUna   | comentUna                          | comentUna   | comentUna   | comentUna   | fin         | comentUna   | fuera       | comentUna   |
+| comentMulti | comentMulti                        | comentMulti | comentMulti | comentMulti | -           | posCierre   | comentMulti | comentMulti |
+| posCierre   | comentMulti                        | fuera       | comentMulti | comentMulti | -           | comentMulti | comentMulti | comentMulti |
 | fin         | -                                  | -           | -           | -           | -           | -           | -           | -           |
 
 ## Tabla 2: Acciones $\lambda: Q \times \Sigma_I \to \Sigma_O$ 
 
-| Estado      | ASCII - { /, ", ', EOF } | /          | "          | '          | EOF        | *          | \n         |
-|-------------|---------------------------|------------|------------|------------|------------|------------|------------|
-| inicio      | put(char)                 | Ø          | put(char)  | put(char)  | Ø          | -          | -          |
-| fuera       | put(char)                 | put(\n)    | put(char)  | put(char)  | Ø          | -          | -          |
-| posComent   | put(/), put(char)         | Ø          | -          | -          | -          | Ø          | -          |
-| string      | put(char)                 | -          | put(char)  | -          | -          | -          | put(char)  |
-| caracter    | put(char)                 | -          | -          | put(char)  | -          | -          | put(char)  |
-| secEscCar   | put(char)                 | -          | -          | -          | -          | -          | -          |
-| secEscStr   | put(char)                 | -          | -          | -          | -          | -          | -          |
-| comentUna   | Ø                         | -          | -          | -          | Ø          | -          | -          |
-| comentMulti | Ø                         | -          | -          | -          | -          | Ø          | -          |
-| posCierre   | Ø                         | Ø          | -          | -          | -          | -          | -          |
-| fin         | -                         |
+| Estado      | ASCII - { /, ", ', EOF, *, \n, \ } | /          | "                 | '                 | EOF        | *          | \n                | \                 |
+|-------------|------------------------------------|------------|-------------------|-------------------|------------|------------|-------------------|-------------------|
+| inicio      | put(char)                          | Ø          | put(char)         | put(char)         | Ø          | put(char)  | put(char)         | put(char)         |
+| fuera       | put(char)                          | Ø          | put(char)         | put(char)         | Ø          | put(char)  | put(char)         | put(char)         |
+| posComent   | put(/), put(char)                  | put(\\n)   | put(/), put(char) | put(/), put(char) | -          | put( )     | put(/), put(char) | put(/), put(char) |
+| string      | put(char)                          | put(char)  | put(char)         | put(char)         | -          | put(char)  | put(char)         | put(char)         |
+| caracter    | put(char)                          | put(char)  | put(char)         | put(char)         | -          | put(char)  | put(char)         | put(char)         |
+| secEscCar   | put(char)                          | put(char)  | put(char)         | put(char)         | -          | put(char)  | put(char)         | put(char)         |
+| secEscStr   | put(char)                          | put(char)  | put(char)         | put(char)         | -          | put(char)  | put(char)         | put(char)         |
+| comentUna   | Ø                                  | Ø          | Ø                 | Ø                 | Ø          | Ø          | Ø                 | Ø                 |
+| comentMulti | Ø                                  | Ø          | Ø                 | Ø                 | -          | Ø          | Ø                 | Ø                 |
+| posCierre   | Ø                                  | Ø          | Ø                 | Ø                 | -          | Ø          | Ø                 | Ø                 |
+| fin         | -                                  | -          | -                 | -                 | -          | -          | -                 | -                 |
 
 ## Tabla 3: Entradas $\delta: Q \to \Sigma_O$
 

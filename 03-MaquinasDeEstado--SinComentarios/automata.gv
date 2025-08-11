@@ -29,40 +29,40 @@ digraph extractor_de_comentarios {
     
     // Estado fuera
     fuera-> fuera           	[ label= "ASCII - { /, \", ', EOF } / put(char)" ]
-    fuera-> posComent       	[ label= "{ / } / put(\\n)" ]
+    fuera-> posComent       	[ label= "{ / } / Ø" ]
     fuera-> string          	[ label= "{ \" } / put(char)"]
     fuera-> caracter        	[ label= "{ ' } / put(char)" ]
     fuera-> fin             	[ label= "{ EOF } / Ø" ]
     
 	// Estado Posible Comentario
-    posComent-> fuera       	[ label= "ASCII - { /, * } / put(/), put(char)" ]
-    posComent-> comentUna   	[ label= "{ / } / Ø" ]
-    posComent-> comentMulti 	[ label= "{ * } / Ø" ]
+    posComent-> fuera       	[ label= "ASCII - { /, *, EOF } / put(/), put(char)" ]
+    posComent-> comentUna   	[ label= "{ / } / put(\\n)" ]
+    posComent-> comentMulti 	[ label= "{ * } / put( )" ]
 
     // Estado String
-    string-> string         	[ label= "ASCII - { \" } / put(char)" ]
+    string-> string         	[ label= "ASCII - { \", EOF } / put(char)" ]
     string-> fuera          	[ label= "{ \" } / put(char)" ]
     string-> secEscStr  		[ label= "{ \\ } / put(char)" ]
     
     // Estado Caracter
-    caracter-> caracter     	[ label= "ASCII - { ', / } / put(char)" ]
+    caracter-> caracter     	[ label= "ASCII - { ', \\, EOF } / put(char)" ]
     caracter-> fuera        	[ label= "{ ' } / put(char)" ]
     caracter-> secEscCar  		[ label= "{ \\ } / put(char)" ]
     
     // Estado Secuencia de escape (caracter o string)
-    secEscCar -> caracter		[ label= "ASCII / put(char)" ]
-    secEscStr -> string			[ label= "ASCII / put(char)" ]
+    secEscCar -> caracter		[ label= "ASCII - { EOF } / put(char)" ]
+    secEscStr -> string			[ label= "ASCII - { EOF } / put(char)" ]
     
     // Estado Comentario una linea
+    comentUna-> comentUna 		[ label= "ASCII - { \\n, EOF } / Ø" ]
     comentUna-> fuera     		[ label= "{ \\n } / Ø" ]
-    comentUna-> comentUna 		[ label= "ASCII - { \\n } / Ø" ]
     comentUna-> fin				[ label= "{ EOF } / Ø" ]
     
     // Estado Comentario multilinea
+    comentMulti -> comentMulti	[ label= "ASCII - { *, EOF } / Ø" ]
     comentMulti -> posCierre	[ label= "{ * } / Ø" ]
-    comentMulti -> comentMulti	[ label= "ASCII - { * } / Ø" ]
     
     // Estado Posible cierre multilinea
+    posCierre -> comentMulti	[ label= "ASCII - { /, EOF } / Ø" ]
     posCierre -> fuera			[ label= "{ / } / Ø" ]
-    posCierre -> comentMulti	[ label= "ASCII - {/} / Ø" ]
 }
