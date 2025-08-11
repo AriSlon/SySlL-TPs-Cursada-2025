@@ -95,7 +95,7 @@ $\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un 
 | posCierre   | comentMulti                        | fuera       | comentMulti | comentMulti | - | comentMulti | comentMulti | comentMulti |
 | fin         | -                                  | -           | -           | -           | -           | -           | -           | -           |
 
-## Tabla 2: Acciones $\lambda: Q \times \Sigma \to \Sigma_O$ 
+## Tabla 2: Acciones $\lambda: Q \times \Sigma_I \to \Sigma_O$ 
 
 | Estado      | ASCII - { /, ", ', EOF } | /          | "          | '          | EOF        | *          | \n         |
 |-------------|---------------------------|------------|------------|------------|------------|------------|------------|
