@@ -23,7 +23,7 @@ typedef struct {
     union {
         char* lexema;
         long long entero;
-        long double flotante;
+        double flotante;
     };
 } Token;
 

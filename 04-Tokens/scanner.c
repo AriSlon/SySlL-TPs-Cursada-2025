@@ -13,6 +13,7 @@ bool esFlotante(){
         return res;
     }
     
+    ungetc(c, stdin);
     if(c == '.')
         return 1;
     return 0;

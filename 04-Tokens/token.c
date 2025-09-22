@@ -32,7 +32,7 @@ Token tokenLiteral(int c) {
         
         if(esFlotante()){
             nuevo.ent = 0;
-            scanf("%Lf", &(nuevo.flotante));
+            scanf("%lf", &(nuevo.flotante));
             if(c == '-')
                 nuevo.flotante *= -1;
         } else{
@@ -132,8 +132,8 @@ void imprimirToken(Token t){
         printf( "(%s, %s )", tipoTokenToString(t.tipo), t.lexema);
     else {
         if(t.ent)
-            printf( "(%s,%lld)", tipoTokenToString(t.tipo), t.entero);    
+            printf( "(%s, %lld )", tipoTokenToString(t.tipo), t.entero);    
         else
-            printf( "(%s, %Lf)", tipoTokenToString(t.tipo), t.flotante);    
+            printf( "(%s, %f )", tipoTokenToString(t.tipo), t.flotante);    
     }
 }
