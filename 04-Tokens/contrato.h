@@ -2,6 +2,10 @@
 #define CONTRATO
 
 #include "stdio.h"
+#include "stdlib.h"
+
+
+#define bool char
 
 typedef enum {
     identificador,
@@ -15,6 +19,7 @@ typedef enum {
 
 typedef struct {
     tipoToken tipo;
+    bool ent;
     union {
         char* lexema;
         long long entero;
@@ -22,7 +27,17 @@ typedef struct {
     };
 } Token;
 
+// token.c
 Token crearToken(int);
-void imprimirToken();
+void imprimirToken(Token);
 
+// scanner.c
+bool esNumero(int c);
+bool esCaracter(int c);
+bool esFlotante();
+
+
+char* obtenerString();
+char* obtenerComparador(int c);
+char* obtenerIdentificador(int c);
 #endif
