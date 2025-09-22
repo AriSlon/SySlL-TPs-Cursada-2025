@@ -1,23 +1,19 @@
-EXEC = tokenizador
-SRCS = main.c scanner.c token.c
-INPUT = ejemplo.c
-OUTPUT = resultado.txt
-AUTOMATA_SRC = automata.gv
-AUTOMATA_OUT = automata.svg
+programa: main.o scanner.o token.o
+	gcc main.o scanner.o token.o -o programa
 
-AUTOMATA_SRC = automata.gv
-.PHONY: all run clean automata
+main.o: contrato.h main.c
+	gcc -c main.c -o main.o
 
-all: $(EXEC)
+scanner.o: contrato.h scanner.c
+	gcc -c scanner.c -o scanner.o
 
-$(EXEC):  main.c scanner.c token.c contrato.h
-	gcc $(SRCS) -o $(EXEC)
+token.o: contrato.h token.c
+	gcc -c token.c -o token.o
 
-run: $(EXEC)
-	./$(EXEC) < $(INPUT) > $(OUTPUT)
+.PHONY: run clean
 
-automata:
-	dot -Tsvg $(AUTOMATA_SRC) > $(AUTOMATA_OUT)
+run: programa
+	./programa
 
 clean:
-	@rm -f $(EXEC)
+	@rm -f main.o scanner.o token.o programa
