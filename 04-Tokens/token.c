@@ -58,6 +58,10 @@ Token tokenIdentificador(int c) {
     Token nuevo; 
     nuevo.tipo = identificador;
     nuevo.lexema = obtenerIdentificador(c);
+
+    if(esResevada(nuevo.lexema))
+        nuevo.tipo = palabraReservada;
+    
     fueLiteral = 0;
     return nuevo;
 }

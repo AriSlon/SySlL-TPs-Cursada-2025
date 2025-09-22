@@ -1,8 +1,9 @@
 #ifndef CONTRATO
 #define CONTRATO
 
-#include "stdio.h"
-#include "stdlib.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 
 #define bool char
@@ -35,7 +36,7 @@ void imprimirToken(Token);
 bool esNumero(int c);
 bool esCaracter(int c);
 bool esFlotante();
-
+bool esResevada(char* string);
 
 char* obtenerString();
 char* obtenerComparador(int c);

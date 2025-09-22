@@ -12,7 +12,7 @@ bool esFlotante(){
         ungetc(c, stdin);
         return res;
     }
-    
+
     ungetc(c, stdin);
     if(c == '.')
         return 1;
@@ -20,11 +20,29 @@ bool esFlotante(){
 }
 
 
-
 bool esCaracter(int c) {
     bool may = c >= 'A' && c <= 'Z';
     bool min = c >= 'a' && c <= 'z';
     return may || min || c == '_';
+}
+
+bool esResevada(char* string) {
+    const char *reservadas[] = {
+        "auto", "break", "case", "char", "const", "continue", "default",
+        "do", "double", "else", "enum", "extern", "float", "for", "goto",
+        "if", "inline", "int", "long", "register", "restrict", "return",
+        "short", "signed", "sizeof", "static", "struct", "switch", "typedef",
+        "union", "unsigned", "void", "volatile", "while", "_Alignas", "_Alignof",
+        "_Atomic", "_Bool", "_Complex", "_Generic", "_Imaginary", "_Noreturn",
+        "_Static_assert", "_Thread_local"
+    };
+    int total = sizeof(reservadas) / sizeof(reservadas[0]);
+
+    for (int i = 0; i < total; i++) 
+        if (strcmp(string, reservadas[i]) == 0)
+            return 1;
+    
+    return 0;
 }
 
 char* obtenerString() {
