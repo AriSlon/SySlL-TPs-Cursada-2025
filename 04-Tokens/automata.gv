@@ -1,0 +1,71 @@
+digraph extractor_de_comentarios {
+	nodesep=1.0;
+    ranksep=1.8;
+	rankdir=LR;
+
+	node [ shape = circle, width = 2.0, fontsize=20];
+    
+    fueraToken          [label = "-Fuera de token/ \n getchar()"]
+
+    // identificador con posible palabra clave
+	identificador       [label = "identificador /\n getchar()"]
+	finIdentificador    [label = "fin identificador /\n compare()"]
+    reservada           [label = "palabra reservada"]
+
+    // cadena literal
+    cadenaLiteral       [label = "cadena literal /\n getchar()"]
+    escape              [label = "escape /\n getchar()"]
+    
+    // operador o literal
+    menos               [label = "menos /\n isOperation()"]
+    igual               [label = "igual /\n getchar()"]
+
+    literal             [label = "literal /\n getchar()"]
+    operador            [label = "operador /\n getchar()"]
+
+    // chirimbolos
+    asignacion          [label = "asignacion /\n getchar()"]
+    puntuacion          [label = "caracterPuntuacion"]
+    eof                 [label = "+EOF"]
+    
+    // default
+    fueraToken -> eof                       [label = "EOF"]
+    fueraToken -> fueraToken                [label = " \\n, \ "]
+
+    // identificadores
+    fueraToken       -> identificador       [label = "[A-Za-z_]"]
+    identificador    -> identificador       [label = "[A-Za-z0-9_]"]
+    identificador    -> finIdentificador    [label = "[^A-Za-z0-9_]"]
+    
+    // fin identificador
+    finIdentificador -> fueraToken          [label = "false"]
+    finIdentificador -> reservada           [label = "true"]
+    reservada        -> fueraToken             
+
+    // cadena
+    fueraToken       -> cadenaLiteral       [label = "[\"]"]
+    cadenaLiteral    -> escape              [label = "[\\]"]
+    escape           -> cadenaLiteral
+    cadenaLiteral    -> fueraToken          
+    
+    // operador o literal
+    fueraToken       -> menos               [label = "[-]"]
+    fueraToken       -> igual               [label = "[=]"]
+
+    igual            -> operador            [label = "[=]"]
+    igual            -> asignacion          [label = "[^=]"]
+    asignacion       -> fueraToken  
+    
+    menos            -> operador            [label = "true"]
+    menos            -> literal             [label = "false"]
+
+    fueraToken       -> literal             [label = "[0-9\']"]
+    literal          -> fueraToken
+
+    fueraToken      -> operador             [label = "TODO"]
+    operador        -> fueraToken           
+
+    fueraToken      -> puntuacion           [label = "[()[]{};]"]
+    puntuacion      -> fueraToken           
+
+}
