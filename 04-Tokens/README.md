@@ -53,11 +53,11 @@ El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/
 
 ## Resolucion
 ### Archivos Principales
-Makefile -> Compilacion y Automatizacion de procesos
-scanner.c -> Funciones vinculadas a la funcionalidad propia del scanner
-token.c -> Codigo con todo el manejo de los tokens 
-automata.gv -> Codigo del diagrama del automata finito
-contrato.h -> Archivo que une los archivos .c
+- **Makefile** -> Compilacion y Automatizacion de procesos
+- **scanner.c** -> Funciones vinculadas a la funcionalidad propia del scanner
+- **token.c** -> Codigo con todo el manejo de los tokens 
+- **automata.gv** -> Codigo del diagrama del automata finito
+- **contrato.h** -> Archivo que une los archivos .c
 
 ### Automata
 
