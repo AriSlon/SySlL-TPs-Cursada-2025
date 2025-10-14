@@ -15,12 +15,12 @@ typedef enum {
     operador,
     asignacion,
     caracterPuntuacion
-} tipoToken;
+} tipoToken; //EL tipo de dato 'tipopToken' puede tomar cualquiera de los valores del enum
 
 typedef struct {
     tipoToken tipo;
-    bool ent;
-    union {
+    bool ent; //Creo que e suna flag
+    union {    //La union lo que hace es que puede tomar cualuqiera de los 3 valores de abajo, pero solo uno a la vez. El valor del token puede ser un int un float o un string.
         char* lexema;
         long long entero;
         long double flotante;
