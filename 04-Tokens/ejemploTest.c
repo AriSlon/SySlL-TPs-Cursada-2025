@@ -1,5 +1,6 @@
 int main() {
     int x = 42;
+    int *x;
     long long y = -12345;
     float z = 3.14;
     char c = 'A';

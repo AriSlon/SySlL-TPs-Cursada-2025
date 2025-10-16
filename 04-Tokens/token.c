@@ -19,6 +19,16 @@ Token tokenOperador(int c) {
     return nuevo;
 }
 
+Token tokenDesreferenciador() {
+    Token nuevo;
+    nuevo.tipo = operador;
+    nuevo.lexema = malloc(2);
+    nuevo.lexema[0] = '*';
+    nuevo.lexema[1] = '\0';
+    fueLiteral = 0;
+    return nuevo;
+}
+
 Token tokenLiteral(int c) {
     Token nuevo; 
     nuevo.tipo = literal;
@@ -107,6 +117,14 @@ Token crearToken(int c){
         }
         ungetc(c, stdin);
         return tokenAsignacion();
+    case '*':
+        if(fueLiteral == 0){
+            return tokenOperador('*');
+        }
+        else{
+
+        }
+        
     }
 
     if(esCaracter(c))
