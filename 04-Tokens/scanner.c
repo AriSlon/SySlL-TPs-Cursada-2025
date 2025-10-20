@@ -1,7 +1,25 @@
 #include "contrato.h"
 
+static const char *palabrasReservadas[] = {
+    "auto", "break", "case", "char", "const", "continue", "default",
+    "do", "double", "else", "enum", "extern", "float", "for", "goto",
+    "if", "inline", "int", "long", "register", "restrict", "return",
+    "short", "signed", "sizeof", "static", "struct", "switch", "typedef",
+    "union", "unsigned", "void", "volatile", "while", "_Alignas", "_Alignof",
+    "_Atomic", "_Bool", "_Complex", "_Generic", "_Imaginary", "_Noreturn",
+    "_Static_assert", "_Thread_local"
+};
+static const int palabrasReservadasTotales = sizeof(palabrasReservadas) / sizeof(palabrasReservadas[0]);
+
+
 bool esNumero(int c) {
     return c >= '0' && c <= '9';
+}
+
+bool esCaracter(int c) {
+    bool may = c >= 'A' && c <= 'Z';
+    bool min = c >= 'a' && c <= 'z';
+    return may || min || c == '_';
 }
 
 bool esFlotante(){
@@ -20,30 +38,24 @@ bool esFlotante(){
 }
 
 
-bool esCaracter(int c) {
-    bool may = c >= 'A' && c <= 'Z';
-    bool min = c >= 'a' && c <= 'z';
-    return may || min || c == '_';
-}
-
 bool esResevada(char* string) {
-    const char *reservadas[] = {
-        "auto", "break", "case", "char", "const", "continue", "default",
-        "do", "double", "else", "enum", "extern", "float", "for", "goto",
-        "if", "inline", "int", "long", "register", "restrict", "return",
-        "short", "signed", "sizeof", "static", "struct", "switch", "typedef",
-        "union", "unsigned", "void", "volatile", "while", "_Alignas", "_Alignof",
-        "_Atomic", "_Bool", "_Complex", "_Generic", "_Imaginary", "_Noreturn",
-        "_Static_assert", "_Thread_local"
-    };
-    int total = sizeof(reservadas) / sizeof(reservadas[0]);
-
-    for (int i = 0; i < total; i++) 
-        if (strcmp(string, reservadas[i]) == 0)
+    for (int i = 0; i < palabrasReservadasTotales; i++) 
+        if (strcmp(string, palabrasReservadas[i]) == 0)
             return 1;
-    
     return 0;
 }
+
+bool esOperador(int c) {
+    switch (c)
+    {
+    case '!':
+    case '>':
+    case '<':
+        return 1;
+    default:
+        return 0;
+    }
+};
 
 char* obtenerString() {
     char* string = {'\0'};
@@ -72,16 +84,13 @@ char* obtenerIdentificador(int c) {
 }
 
 char* obtenerComparador(int c) {
-    char* string = malloc(2);
+    char* string = calloc(3, 1);
     string[0] = c;
-    string[1] = 0;
     
     int extra = getchar();
-    if(extra == '=') {
-        string = realloc(string, 3);
+    if(extra == '=') 
         string[1] = '=';
-        string[2] = 0;
-    } else
+    else
         ungetc(extra, stdin);
 
     return string;

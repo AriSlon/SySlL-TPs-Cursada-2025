@@ -1,23 +1,26 @@
 
-tokenizador: main.o scanner.o token.o
-	gcc main.o scanner.o token.o -o tokenizador
+tokenizador: 1main.o 2scanner.o 3token.o 4comentador.o
+	gcc 1main.o 2scanner.o 3token.o 4comentador.o -o tokenizador
 
-main.o: contrato.h main.c
-	gcc -c main.c -o main.o
+1main.o: contrato.h main.c
+	gcc -c main.c -o 1main.o
 
-scanner.o: contrato.h scanner.c
-	gcc -c scanner.c -o scanner.o
+2scanner.o: contrato.h scanner.c
+	gcc -c scanner.c -o 2scanner.o
 
-token.o: contrato.h token.c
-	gcc -c token.c -o token.o
+3token.o: contrato.h token.c
+	gcc -c token.c -o 3token.o
 
-.PHONY: all run clean automata
+4comentador.o: contrato.h comentador.c
+	gcc -c comentador.c -o 4comentador.o
+
+.PHONY: all run clear automata
 
 run: tokenizador
-	./tokenizador < ejemploTest.c
+	./tokenizador < ejemplo.c > 5resultado.c
 
-clean:
-	@rm -f main.o scanner.o token.o tokenizador grafico.svg
+clear:
+	@rm -f 1main.o 2scanner.o 3token.o 4comentador.o tokenizador grafico.svg
 
 automata:
 	@dot -Tsvg automata.gv > grafico.svg
