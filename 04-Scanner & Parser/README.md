@@ -36,7 +36,9 @@
      - **Legajo:** 222.715-0
      - **Usuario GitHub:** AriSlon
 
-# TP 04 Scanner Lexico de Declaraciones en C
+# TP 04 Scanner & Parser de Declaraciones en C
+
+## Parte 1 - Scanner
 
 ## Enunciado
 ### Objetivo
@@ -145,11 +147,32 @@ Q: Conjunto de estados
 | puntuacion | crearToken(PUNCT) |
 | eof | - |
 
+## Parte 2 - Parser
+
+## Enunciado
+### Objetivo
+
+Construir un parser (analizador sintactico) capaz de tomar los Tokens provistos por el Scanner y verificar si siguen las reglas de la gramática del lenguaje.
+El scanner trabaja sobre el nivel sintactivo, asegurando una correcta estructura.
+
+## Resolucion
+### Archivos Principales
+- **Comentador.c** -> Funciones vinculadas a la funcionalidad propia del parser
+
+### Funciones base 
+
+EL algoritmo utilizado es el presentado  en el libro de Kernighan y Ritchie (K&R) en el capítulo sobre gramática de declaraciones en C.
+
+- **declaracion** -> Función principal que inicia el proceso de parseo de una declaración completa.
+- **dcl** -> Analiza la parte de una declaración que puede incluir uno o varios * (punteros) seguidos de una declaración directa.
+- **direct_dcl** -> Analiza la forma base de una declaración (identificadores, funciones o arreglos).
+
+
 
 ### Make
 En el make definimos 3 funciones, las cuales son  
 `run`: se encarga de compilar la implementacion del Scanner.  
-`clean`:     elimina el ejecutable, archivos de resultado de benchmark y el grafico.  
+`clean`:     elimina el ejecutable y el grafico.  
 `automata`:  se ejecuta la funcion de dot que grafica el autómata creado en un archivo .svg.  
 
 ### Test
