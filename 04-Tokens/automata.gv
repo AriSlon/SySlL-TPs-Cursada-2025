@@ -1,0 +1,76 @@
+digraph scanner {
+    nodesep=1.0;
+    ranksep=1.8;
+    rankdir=LR;
+    node [shape=circle, width=2.0, fontsize=20];
+
+    fueraToken    [label = "-Fuera de token/ \n getchar()"];
+
+    // Identificadores
+    identificador     [label = "identificador /\n getchar()"];
+    finIdentificador  [label = "fin identificador"];
+    reservada         [label = "palabra reservada /\n crearToken(KEYWORD)"];
+
+    // Cadenas
+    cadenaLiteral     [label = "cadena literal /\n getchar()"];
+    escape            [label = "escape /\n getchar()"];
+
+    // Numeros y literales
+    numero            [label = "numero /\n getchar()"];
+
+    // Operadores y asignaciones
+    igual             [label = "igual /\n getchar()"];
+    asignacion        [label = "asignacion /\n crearToken(=)"];
+    comparacion       [label = "comparacion /\n crearToken(==)"];
+    menos             [label = "menos /\n isOperation()"];
+    operador          [label = "operador /\n crearToken(OP)"];
+
+    // Puntuacion
+    puntuacion        [label = "puntuacion /\n crearToken(PUNCT)"];
+
+    // EOF
+    eof               [label = "+EOF"];
+
+    // --- Transiciones ---
+    fueraToken -> eof [label = "EOF"];
+    fueraToken -> fueraToken [label = "[ \\t\\n]"];
+
+    // Identificadores
+    fueraToken -> identificador [label = "[A-Za-z_]"];
+    identificador -> identificador [label = "[A-Za-z0-9_]"];
+    identificador -> finIdentificador [label = "[^A-Za-z0-9_]"];
+    finIdentificador -> reservada [label = "compare()=true"];
+    finIdentificador -> fueraToken [label = "compare()=false / ungetc(char, stdin) ; crearToken(IDENT)"];
+    reservada -> fueraToken [label = "ungetc(char, stdin)"];
+
+    // Cadenas
+    fueraToken -> cadenaLiteral [label = "[\"]"];
+    cadenaLiteral -> escape [label = "[\\\\]"];
+    escape -> cadenaLiteral;
+    cadenaLiteral -> fueraToken [label = "[\"]"];
+
+    // Numeros
+    fueraToken -> numero [label = "[0-9]"];
+    numero -> numero [label = "[0-9]"];
+    numero -> fueraToken [label = "[^0-9] / ungetc(char, stdin)"];
+
+    // Menos -> operador o numero negativo
+    fueraToken -> menos [label = "[-]"];
+    menos -> operador [label = "isOperation()=true"];
+    menos -> numero [label = "isOperation()=false"];
+
+    // Igual -> asignacion o comparacion
+    fueraToken -> igual [label = "[=]"];
+    igual -> comparacion [label = "[=]"];
+    igual -> asignacion [label = "[^=] / ungetc(char, stdin)"];
+    comparacion -> fueraToken [label = "[ε]"];
+    asignacion -> fueraToken [label = "[ε]"];
+
+    // Otros operadores
+    fueraToken -> operador [label = "[+*/%<>!&|^]"];
+    operador -> fueraToken [label = "[ε]"];
+
+    // Puntuacion
+    fueraToken -> puntuacion [label = "[(){}\\[\\];,.:?]"];
+    puntuacion -> fueraToken [label = "[ε]"];
+}
