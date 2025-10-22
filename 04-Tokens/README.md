@@ -74,17 +74,77 @@ $Q_0 \in Q$ = {}
 
 $F \in Q$ = {}
 
-$\Sigma: Q \times \Sigma_I \to Q$ es la función de transiciones definida en la tabla 1
 
-$\lambda: Q \times \Sigma_O \to \Gamma$ es la función de salida definida en la tabla 2
+Σ: Alfabeto de entrada  
+Q: Conjunto de estados  
+Σ₀: Alfabeto de salida  
 
-$\delta: Q \to \Sigma$ es la función que se ejecuta cada vez que se llega a un estado definida en la tabla 3
+δ: Q × Σ → Q  → función de transición (tabla 1)  
+λ: Q × Σ → Σ₀ → función de salida (tabla 2)  
+δ₀: Q → Σ₀ → función de entrada (tabla 3)  
 
-.
-.
-.
+---
 
-tablas y demas cosas
+## Tabla 1: Transiciones δ: Q × Σ → Q (estado siguiente)
+
+| Estado | [A-Za-z_] | [0-9] | [\"] | [=] | [-] | [+*/%<>!&\|^] | [(){}\[\];,.:?] | [\\]         |  EOF   | [ \t\n]    | Otro             |
+|:--------|:-----------|:-------|:------|:-----|:-----|:--------------|:----------------|:------|:----- |:--------   |:-----------------|
+| fueraToken | identificador | numero | cadenaLiteral | igual | menos | operador | puntuacion | - | eof | fueraToken | fueraToken       |
+| identificador | identificador | identificador | - | - | - | - | - | - | - | -                                      | finIdentificador |
+| finIdentificador | - | - | - | - | - | - | - | - | - | - | reservada / fueraToken |
+| reservada | - | - | - | - | - | - | - | - | - | fueraToken | - |
+| cadenaLiteral | cadenaLiteral | cadenaLiteral | fueraToken | - | - | - | - | escape | - | - | cadenaLiteral |
+| escape | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | - | - | cadenaLiteral |
+| numero | - | numero | - | - | - | - | - | - | - | - | fueraToken |
+| menos | - | numero | - | - | - | operador | - | - | - | - | - |
+| igual | - | - | - | comparacion | - | - | - | - | - | - | asignacion |
+| comparacion | - | - | - | - | - | - | - | - | fueraToken | - | - |
+| asignacion | - | - | - | - | - | - | - | - | fueraToken | - | - |
+| operador | - | - | - | - | - | - | - | - | fueraToken | - | - |
+| puntuacion | - | - | - | - | - | - | - | - | fueraToken | - | - |
+| eof | - | - | - | - | - | - | - | - | - | - | - |
+
+---
+
+## Tabla 2: Acciones λ: Q × Σ → Σ₀
+
+| Estado | [A-Za-z_] | [0-9] | [\"] | [=] | [-] | [+*/%<>!&\|^] | [(){}\[\];,.:?] | [\\] | EOF | [ \t\n] | Otro |
+|:--------|:-----------|:-------|:------|:-----|:-----|:--------------|:----------------|:------|:-----|:--------|:------|
+| fueraToken | getchar() | getchar() | getchar() | getchar() | getchar() | crearToken(OP) | crearToken(PUNCT) | - | - | getchar() | - |
+| identificador | getchar() | getchar() | - | - | - | - | - | - | - | - | ungetc(); crearToken(IDENT) |
+| finIdentificador | compare() | compare() | - | - | - | - | - | - | - | - | crearToken(KEYWORD) / crearToken(IDENT) |
+| reservada | ungetc(char, stdin) | - | - | - | - | - | - | - | - | - | - |
+| cadenaLiteral | getchar() | getchar() | crearToken(STRING) | - | - | - | - | getchar() | - | - | getchar() |
+| escape | getchar() | getchar() | getchar() | getchar() | getchar() | getchar() | getchar() | getchar() | - | - | getchar() |
+| numero | getchar() | getchar() | - | - | - | - | - | - | - | - | ungetc(); crearToken(NUM) |
+| menos | isOperation() | - | - | - | - | - | - | - | - | - | - |
+| igual | getchar() | - | - | getchar() | - | - | - | - | - | - | ungetc(); crearToken(=) |
+| comparacion | crearToken(==) | - | - | - | - | - | - | - | - | - | - |
+| asignacion | crearToken(=) | - | - | - | - | - | - | - | - | - | - |
+| operador | crearToken(OP) | - | - | - | - | - | - | - | - | - | - |
+| puntuacion | crearToken(PUNCT) | - | - | - | - | - | - | - | - | - | - |
+
+---
+
+## Tabla 3: Entradas δ₀: Q → Σ₀
+
+| Estado | Acción de entrada |
+|:--------|:------------------|
+| fueraToken | getchar() |
+| identificador | getchar() |
+| finIdentificador | - |
+| reservada | - |
+| cadenaLiteral | getchar() |
+| escape | getchar() |
+| numero | getchar() |
+| menos | isOperation() |
+| igual | getchar() |
+| comparacion | crearToken(==) |
+| asignacion | crearToken(=) |
+| operador | crearToken(OP) |
+| puntuacion | crearToken(PUNCT) |
+| eof | - |
+
 
 ### Make
 En el make definimos 3 funciones, las cuales son  
