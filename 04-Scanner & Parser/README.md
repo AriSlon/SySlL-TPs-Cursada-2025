@@ -66,24 +66,19 @@ El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/
 Diseñamos la maquina de estados de forma teorica, hicimos el digrafo de los estados con sus respectivas transiciones y especificamos la maquina.
 Definimos el automata mediante la 5-upla:
 
-Q = {}
+Q = {fueraToken, identificador, finIdentificador, reservada, cadenaLiteral, escape, numero, igual, asignacion, comparacion, menos, operador, puntuacion, eof}
 
-$\Sigma_I$ = {} 
+$\Sigma_I$ = {[A-Za-z_], [0-9],  [\"], [=],  [-], [+*/%<>!&\|^], [(){}\\[\\];,.:?], [\\], EOF, [ \t\n], Otro  } Falta completar
 
-$\Sigma_O$ = {}, 
+$\Sigma_O$ = {getchar(), isOperation(), crearToken(PUNCT), crearToken(OP), crearToken(==), crearToken(=) }
 
-$Q_0 \in Q$ = {}
+$Q_0 \in Q$ = {fueraToken}
 
-$F \in Q$ = {}
+$F \in Q$ = {eof}
 
-
-Σ: Alfabeto de entrada  
-Q: Conjunto de estados  
-Σ₀: Alfabeto de salida  
-
-δ: Q × Σ → Q  → función de transición (tabla 1)  
-λ: Q × Σ → Σ₀ → función de salida (tabla 2)  
-δ₀: Q → Σ₀ → función de entrada (tabla 3)  
+δ: Q × $\Sigma_I$ → Q es la función de transición (tabla 1)  
+λ: Q × $\Sigma_I$ → Σ₀ es la función de salida (tabla 2)  
+δ₀: Q → Σ₀ → es lafunción de entrada (tabla 3)  
 
 ---
 
