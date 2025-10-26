@@ -54,6 +54,7 @@ El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/
 - **Punctuators**: simbolos de puntuacion que delimitan/estructuran la declaracion (`;`).
 
 ## Resolucion
+
 ### Archivos Principales
 - **Makefile** -> Compilacion y Automatizacion de procesos
 - **scanner.c** -> Funciones vinculadas a la funcionalidad propia del scanner
@@ -61,7 +62,15 @@ El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/
 - **automata.gv** -> Codigo del diagrama del automata finito
 - **contrato.h** -> Archivo que une los archivos .c
 
-### Automata
+### Especificacion
+
+#### Lenguaje natural
+
+La idea general del algoritmo consiste en un estado inicial por el cual, dependiendo del caracter que se lee, se van derivando los diferentes lexemas a cada estado.
+A nivel codigo, esta derivacion se realiza en la funicon crearToken(char), con una estructura switch case y algunos condicionales if.
+
+
+#### Automata
 
 Diseñamos la maquina de estados de forma teorica, hicimos el digrafo de los estados con sus respectivas transiciones y especificamos la maquina.
 Definimos el automata mediante la 5-upla:
@@ -142,13 +151,45 @@ $F \in Q$ = {eof}
 | puntuacion | crearToken(PUNCT) |
 | eof | - |
 
+#### RegEx
+
+Un Lenguaje Regular por cada categoria de Token
+
+##### Identificadores y palabras reservadas
+
+[A-Za-z]([A-Za-z_]|[0-9])*
+
+##### Literales Numericos
+
+[0-9]([0-9])* 
+o un equivalente 
+[0-9]+
+
+##### Cadenas literales
+
+"([^"\\]|\\.)*"
+
+##### Operadores
+
+[+*/%<>!&|^]
+
+##### Asignacion
+
+=
+
+##### Caracter de puntuación
+
+[(){}\\[\\];,.:?]
+
+#### BNF
+
 ## Parte 2 - Parser
 
 ## Enunciado
 ### Objetivo
 
 Construir un parser (analizador sintactico) capaz de tomar los Tokens provistos por el Scanner y verificar si siguen las reglas de la gramática del lenguaje.
-El scanner trabaja sobre el nivel sintactivo, asegurando una correcta estructura.
+El scanner trabaja sobre el nivel sintactico, asegurando una correcta estructura.
 
 ## Resolucion
 ### Archivos Principales
@@ -156,7 +197,7 @@ El scanner trabaja sobre el nivel sintactivo, asegurando una correcta estructura
 
 ### Funciones base 
 
-EL algoritmo utilizado es el presentado  en el libro de Kernighan y Ritchie (K&R) en el capítulo sobre gramática de declaraciones en C.
+El algoritmo utilizado es el presentado en el libro de Kernighan y Ritchie (K&R) en el capítulo sobre gramática de declaraciones en C.
 
 - **declaracion** -> Función principal que inicia el proceso de parseo de una declaración completa.
 - **dcl** -> Analiza la parte de una declaración que puede incluir uno o varios * (punteros) seguidos de una declaración directa.
