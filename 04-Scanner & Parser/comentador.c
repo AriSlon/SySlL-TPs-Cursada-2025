@@ -17,8 +17,8 @@ typedef enum {
 
 } estado;
 
-char buffer[255] = {0};
-int ultimoChar = 0;
+static char buffer[255] = {0};
+static int ultimoChar = 0;
 
 void imprimir(const char* texto){
     snprintf(buffer + ultimoChar, sizeof(buffer) - ultimoChar, "%s", texto);
@@ -99,15 +99,22 @@ static estado funcion(int base, int tope){
 //      direct-dec[optional size]
 
 static estado direct_dcl(int base, int tope){
-    estado resultado;
+    if(base > tope)
+        return faltanTokens;
+    
+    estado resultado = sinProblemas;
     // en base a los resultados esperados que vimos en clase, la funcion busca primero
     // si es una funcion o lista
 
-    resultado = funcion(base, tope);                    // direct-dec()
+    if(tope - base >= 3)
+        resultado = funcion(base, tope);                    // direct-dec()
+    
     if(resultado != sinProblemas)
         return resultado;
 
-    resultado = lista(base, tope);                      // direct-dec[optional size]
+    if(tope >= 2)
+        resultado = lista(base, tope);                      // direct-dec[optional size]
+    
     if(resultado != sinProblemas)
         return resultado;
 
@@ -128,6 +135,9 @@ static estado direct_dcl(int base, int tope){
 //      optional *'s direct-dcl
 
 static estado dcl(int base, int tope) {
+    if(base > tope)
+        return faltanTokens;
+
     int reps = 0;
     // se revisa cuantos * hay 
     for (int i = base; i < tope && esTokenOperador(i, '*'); i++)
@@ -147,10 +157,10 @@ static estado dcl(int base, int tope) {
 static estado declaracion(){
     Token name = tokens[0];
     
-    if(name.tipo != palabraReservada)                   // no tiene name
+    if(name.tipo != palabraReservada)           // no tiene name
         return sinTipo;
     
-    if(! esTokenPuntuacion(cantidad - 1, ';'))                 // no tiene ;
+    if(! esTokenPuntuacion(cantidad - 1, ';'))  // no tiene ;
         return sinCentinela;
 
     estado resultado = dcl(1, cantidad-2);
