@@ -49,8 +49,11 @@ El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/
 ### Tokens que reconoce el Scanner
 
 - **Identificadores**: Secuencias que comienzan con letra o `_` seguidas de letras, digitos o `_` (ej.: `a`, `soy_identificador123`, `interior`, etc...).  
-- **Literal Numerico**: numeros enteros (`26`, `9`, `25`, ...).  
-- **Operadores**: simbolos de punteros multiple, arreglos y funciones (`*`, `[`, `]`, `(`, `)`).  
+- **Literal Numerico**: numeros enteros (`26`, `9`, `25`, ...), numeros flotantes (`26.0`, `6.8`, `11.2`, ...) y caracteres (`'a'`, `'B'`, `'/'`, ...).  
+- **Cadena Literal**: conjunto de caracteres entre `"` (`"asda"`, `"adf"`, ...).  
+- **Palabra reservada**: palabras con un uso y significado reservado (`int`, `for`, `char`).
+- **Operadores**: simbolos de punteros, aritméticos-lógicos, de paréntesis y listas (`*`, `+`, `>`, `[`, `]`, `(`, `)`).  
+- **Asignacion**: caracter de asignacion (`=`)
 - **Punctuators**: simbolos de puntuacion que delimitan/estructuran la declaracion (`;`).
 
 ## Resolucion
@@ -75,11 +78,50 @@ A nivel codigo, esta derivacion se realiza en la funicon crearToken(char), con u
 Diseñamos la maquina de estados de forma teorica, hicimos el digrafo de los estados con sus respectivas transiciones y especificamos la maquina.
 Definimos el automata mediante la 5-upla:
 
-Q = {fueraToken, identificador, finIdentificador, reservada, cadenaLiteral, escape, numero, igual, asignacion, comparacion, menos, operador, puntuacion, eof}
+Q = { 
+    fueraToken,
+    identificador, 
+    finIdentificador, 
+    reservada, 
+    cadenaLiteral, 
+    escape, 
+    numero, 
+    igual, 
+    asignacion, 
+    operador, 
+    puntuacion, 
+    eof 
+}
 
-$\Sigma_I$ = {[A-Za-z_], [0-9],  [\"], [=],  [-], [+*/%<>!&\|^], [(){}\\[\\];,.:?], [\\], EOF, [ \t\n], Otro  } Falta completar
+$\Sigma_I$ = { 
+    EOF, 
+    [ \\t\\n], 
+    [A-Za-z_],
+    [A-Za-z0-9_],
+    [^A-Za-z0-9_],
+    `compare()=true`,
+    `compare()=false`,
+    ε,
+    ["],
+    [\\],
+    ^([-']?[0-9]+)$,
+    [=],
+    [^=],
+    [(){}[]+*/%<>!&|^],
+    [;,.:?] 
+} 
 
-$\Sigma_O$ = {getchar(), isOperation(), crearToken(PUNCT), crearToken(OP), crearToken(==), crearToken(=) }
+$\Sigma_O$ = {
+    getchar(),
+    ungetc(char, stdin),
+    crearToken(KEYWORD),
+    crearToken(LITERAL),
+    crearToken(ASIGNACION),
+    crearToken(OPERADOR),
+    crearToken(PUNCT),
+    crearToken(IDENTIFICADOR),
+    crearToken(CADENA)
+}
 
 $Q_0 \in Q$ = {fueraToken}
 
@@ -93,96 +135,75 @@ $F \in Q$ = {eof}
 
 ## Tabla 1: Transiciones δ: Q × Σ → Q (estado siguiente)
 
-| Estado | [A-Za-z_] | [0-9] | [\"] | [=] | [-] | [+*/%<>!&\|^] | [(){}\[\];,.:?] | [\\]         |  EOF   | [ \t\n]    | Otro             |
-|:--------|:-----------|:-------|:------|:-----|:-----|:--------------|:----------------|:------|:----- |:--------   |:-----------------|
-| fueraToken | identificador | numero | cadenaLiteral | igual | menos | operador | puntuacion | - | eof | fueraToken | fueraToken       |
-| identificador | identificador | identificador | - | - | - | - | - | - | - | -                                      | finIdentificador |
-| finIdentificador | - | - | - | - | - | - | - | - | - | - | reservada / fueraToken |
-| reservada | - | - | - | - | - | - | - | - | - | fueraToken | - |
-| cadenaLiteral | cadenaLiteral | cadenaLiteral | fueraToken | - | - | - | - | escape | - | - | cadenaLiteral |
-| escape | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | cadenaLiteral | - | - | cadenaLiteral |
-| numero | - | numero | - | - | - | - | - | - | - | - | fueraToken |
-| menos | - | numero | - | - | - | operador | - | - | - | - | - |
-| igual | - | - | - | comparacion | - | - | - | - | - | - | asignacion |
-| comparacion | - | - | - | - | - | - | - | - | fueraToken | - | - |
-| asignacion | - | - | - | - | - | - | - | - | fueraToken | - | - |
-| operador | - | - | - | - | - | - | - | - | fueraToken | - | - |
-| puntuacion | - | - | - | - | - | - | - | - | fueraToken | - | - |
-| eof | - | - | - | - | - | - | - | - | - | - | - |
+| Estado | EOF| [ \\t\\n]| [A-Za-z_] | [A-Za-z0-9_] | [^A-Za-z0-9_] | `compare()=true` | `compare()=false` | ε | ["] | [\\] | ^([-']?[0-9]+)$ | [=] | [^=] | [(){}[]+*/%<>!&\|^] | [;,.:?] |
+|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|
+|fueraToken|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|identificador|-|-|-|identificador|finIdentificador|-|-|-|-|-|-|-|-|-|-|
+|finIdentificador|-|-|-|-|-|reservada|fueraToken|-|-|-|-|-|-|-|-|
+|reservada|-|-|-|-|-|-|-|fueraToken|-|-|-|-|-|-|-|
+|cadenaLiteral|-|-|-|-|-|-|-|-|fueraToken|escape|-|-|-|-|-|
+|escape|-|-|-|-|-|-|-|cadenaLiteral|-|-|-|-|-|-|-|
+|numero|-|-|-|-|-|-|-|fueraToken|-|-|-|-|-|-|-|
+|igual |-|-|-|-|-|-|-|-|-|-|-|operador|asignacion|-|-|
+|asignacion|-|-|-|-|-|-|-|fueraToken|-|-|-|-|-|-|-|
+|operador|-|-|-|-|-|-|-|fueraToken|-|-|-|-|-|-|-|
+|puntuacion|-|-|-|-|-|-|-|fueraToken|-|-|-|-|-|-|-|
+|eof|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+
 
 ---
 
 ## Tabla 2: Acciones λ: Q × Σ → Σ₀
 
-| Estado | [A-Za-z_] | [0-9] | [\"] | [=] | [-] | [+*/%<>!&\|^] | [(){}\[\];,.:?] | [\\] | EOF | [ \t\n] | Otro |
-|:--------|:-----------|:-------|:------|:-----|:-----|:--------------|:----------------|:------|:-----|:--------|:------|
-| fueraToken | getchar() | getchar() | getchar() | getchar() | getchar() | crearToken(OP) | crearToken(PUNCT) | - | - | getchar() | - |
-| identificador | getchar() | getchar() | - | - | - | - | - | - | - | - | ungetc(); crearToken(IDENT) |
-| finIdentificador | compare() | compare() | - | - | - | - | - | - | - | - | crearToken(KEYWORD) / crearToken(IDENT) |
-| reservada | ungetc(char, stdin) | - | - | - | - | - | - | - | - | - | - |
-| cadenaLiteral | getchar() | getchar() | crearToken(STRING) | - | - | - | - | getchar() | - | - | getchar() |
-| escape | getchar() | getchar() | getchar() | getchar() | getchar() | getchar() | getchar() | getchar() | - | - | getchar() |
-| numero | getchar() | getchar() | - | - | - | - | - | - | - | - | ungetc(); crearToken(NUM) |
-| menos | isOperation() | - | - | - | - | - | - | - | - | - | - |
-| igual | getchar() | - | - | getchar() | - | - | - | - | - | - | ungetc(); crearToken(=) |
-| comparacion | crearToken(==) | - | - | - | - | - | - | - | - | - | - |
-| asignacion | crearToken(=) | - | - | - | - | - | - | - | - | - | - |
-| operador | crearToken(OP) | - | - | - | - | - | - | - | - | - | - |
-| puntuacion | crearToken(PUNCT) | - | - | - | - | - | - | - | - | - | - |
-
+| Estado | EOF| [ \\t\\n]| [A-Za-z_] | [A-Za-z0-9_] | [^A-Za-z0-9_] | `compare()=true` | `compare()=false` | ε | ["] | [\\] | ^([-']?[0-9]+)$ | [=] | [^=] | [(){}[]+*/%<>!&\|^] | [;,.:?] |
+|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|:------|
+|fueraToken|eof|fueraToken|identificador|-|-|-|-|-|cadenaLiteral|-|numero|igual|-|operador|puntuacion|
+|identificador|-|-|-|-|ungetc(char, stdin)|-|-|-|-|-|-|-|-|-|-|
+|finIdentificador|-|-|-|-|-|-|crearToken(IDENTIFICADOR)|-|-|-|-|-|-|-|-|
+|reservada|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|cadenaLiteral|-|-|-|-|-|-|-|-|crearToken(CADENA)|-|-|-|-|-|-|
+|escape|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|numero|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|igual |-|-|-|-|-|-|-|-|-|-|-|-|ungetc(char, stdin)|-|-|
+|asignacion|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|operador|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|puntuacion|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|eof|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
 ---
 
 ## Tabla 3: Entradas δ₀: Q → Σ₀
 
 | Estado | Acción de entrada |
 |:--------|:------------------|
-| fueraToken | getchar() |
-| identificador | getchar() |
-| finIdentificador | - |
-| reservada | - |
-| cadenaLiteral | getchar() |
-| escape | getchar() |
-| numero | getchar() |
-| menos | isOperation() |
-| igual | getchar() |
-| comparacion | crearToken(==) |
-| asignacion | crearToken(=) |
-| operador | crearToken(OP) |
-| puntuacion | crearToken(PUNCT) |
-| eof | - |
+|fueraToken|getchar()|
+|identificador|getchar()|
+|finIdentificador|-|
+|reservada|crearToken(KEYWORD)|
+|cadenaLiteral|getchar()|
+|escape|getchar()|
+|numero|crearToken(LITERAL)|
+|igual|getchar()|
+|asignacion|crearToken(ASIGNACION)|
+|operador|crearToken(OPERADOR)|
+|puntuacion|crearToken(PUNCT)|
+|eof|-|
 
 #### RegEx
 
 Un Lenguaje Regular por cada categoria de Token
-
-##### Identificadores y palabras reservadas
-
-[A-Za-z]([A-Za-z_]|[0-9])*
-
-##### Literales Numericos
-
-[0-9]([0-9])* 
-o un equivalente 
-[0-9]+
-
-##### Cadenas literales
-
-"([^"\\]|\\.)*"
-
-##### Operadores
-
-[+*/%<>!&|^]
-
-##### Asignacion
-
-=
-
-##### Caracter de puntuación
-
-[(){}\\[\\];,.:?]
-
-#### BNF
-
+|Regex| Significado resumido|
+|:----|:-------------|
+| `[ \t\n]`| Espacio, tabulación o salto de línea.|
+| `[A-Za-z_]`| Cualquier letra (mayúscula o minúscula) o guion bajo — inicio de identificador.|
+| `[A-Za-z0-9_]`| Letras, dígitos o guion bajo — cuerpo de un identificador.|
+| `[^A-Za-z0-9_]` | Cualquier carácter que no sea letra, dígito ni guion bajo — delimita fin de identificador. |
+| `["]` | Comilla doble (`"`) — inicio o fin de una cadena literal.|
+| `[\\]`| Barra invertida (`\`) — indica secuencia de escape dentro de cadenas.|
+| `[-']?[0-9]+`| Número entero con signo opcional `-` **o** apóstrofe `'` al inicio (pero no ambos).|
+| `[=]`| Signo igual — puede ser asignación o parte de un operador `==`.|
+| `[^=]` | Cualquier carácter que **no** sea `=` — usado para distinguir `=` de `==`.|
+| `[(){}[]+*/%<>!& \| ^]`| Paréntesis, llaves, corchetes u operadores aritméticos/lógicos.|
+| `[;,.:?]` | Símbolos de puntuación comunes.|
 ## Parte 2 - Parser
 
 ## Enunciado
@@ -193,17 +214,47 @@ El scanner trabaja sobre el nivel sintactico, asegurando una correcta estructura
 
 ## Resolucion
 ### Archivos Principales
-- **Comentador.c** -> Funciones vinculadas a la funcionalidad propia del parser
+- **Comentador.c** -> Funciones vinculadas a la funcionalidad propia del parser  
+
+(Todos los demas archivos fueron modificados para aceptar de mejor manera la nueva consigna, pero la idea general del tp anterior sigue intacta)
 
 ### Funciones base 
-
 El algoritmo utilizado es el presentado en el libro de Kernighan y Ritchie (K&R) en el capítulo sobre gramática de declaraciones en C.
 
+- declaracion:
+    - name dcl
+- dcl:
+    - optional *'s direct-dcl
+- direct-dcl:
+    - name
+    - (dcl)
+    - direct-dcl()
+    - direct-dcl[optional size]
+
+### Implementacion
+
+implementamos una solucion que usa recursividad en base al BNF de las clases.
 - **declaracion** -> Función principal que inicia el proceso de parseo de una declaración completa.
 - **dcl** -> Analiza la parte de una declaración que puede incluir uno o varios * (punteros) seguidos de una declaración directa.
 - **direct_dcl** -> Analiza la forma base de una declaración (identificadores, funciones o arreglos).
 
+Y trabajamos con una lista que tiene almacenada todos los tokens de la declaracion y un valor que indica la cantidad de tokens totales, en base a eso vamos separando la declaracion en partes, indicandole a la funcion cual es su base y su tope.  
+por ejemplo en `char (*(*x())[])();` realiza
 
+```
+char (*(*x())[])(); separa el nombre del tipo de dato y el punto y coma del resto
+     (*(*x())[])()  detecta que tiene una llamada a funcion por lo que la separa y analiza que es la funcion
+     (*(*x())[])    dentro de "la funcion" hay paréntesis por lo que sabe que lo que hay dentro es un dcl
+      *(*x())[]     detecta que hay 1 * y el resto es un direct-dcl
+       (*x())[]     detecta que tiene unos corchete de lista por lo que los separa
+       (*x())       hay paréntesis en "la lista" por lo que sabe que lo que hay dentro es un dcl
+        *x()        detecta que hay 1 * y el resto es un direct-dcl
+         x()        detecta que tiene una llamada a funcion por lo que la separa y analiza que es la funcion
+         x          solamente hay un identificador por lo que termino
+```
+con cada corte se llama ya sea a `dcl` o `direct_dcl` indicandole cual es el `piso` y `techo` de lo que puede ver de la lista (de esta manera solo se leen los tokens 1 vez). para posteriormente insertar texto en un buffer que sirve como explicacion de la declaracion que al finalizar se imprime por `stdout`
+
+además implementamos un detector de errores, como puede ser falta de uno de los dos pares de `(paréntesis)` o `[corchetes]`, el tipo de dato (`int`, `char`, ...), el identificador (ej: `void (*)();`), y el centinela `;`. por lo que escribe `//ERROR: [causa del error]` 
 
 ### Make
 En el make definimos 3 funciones, las cuales son  

@@ -48,9 +48,17 @@ bool esResevada(char* string) {
 bool esOperador(int c) {
     switch (c)
     {
+    case '+':
+    case '/':
+    case '*':
+    case '.':
     case '!':
     case '>':
     case '<':
+    case '(':
+    case ')':
+    case '[':
+    case ']':
         return 1;
     default:
         return 0;

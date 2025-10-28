@@ -4,7 +4,7 @@ digraph scanner {
     rankdir=LR;
     node [shape=circle, width=2.0, fontsize=20];
 
-    fueraToken    [label = "-Fuera de token/ \n getchar()"];
+    fueraToken    [label = "-Fuera de token /\n getchar()"];
 
     // Identificadores
     identificador     [label = "identificador /\n getchar()"];
@@ -16,14 +16,12 @@ digraph scanner {
     escape            [label = "escape /\n getchar()"];
 
     // Numeros y literales
-    numero            [label = "numero /\n getchar()"];
+    numero            [label = "numero /\n crearToken(LITERAL)"];
 
     // Operadores y asignaciones
     igual             [label = "igual /\n getchar()"];
-    asignacion        [label = "asignacion /\n crearToken(=)"];
-    comparacion       [label = "comparacion /\n crearToken(==)"];
-    menos             [label = "menos /\n isOperation()"];
-    operador          [label = "operador /\n crearToken(OP)"];
+    asignacion        [label = "asignacion /\n crearToken(ASIGNACION)"];
+    operador          [label = "operador /\n crearToken(OPERADOR)"];
 
     // Puntuacion
     puntuacion        [label = "puntuacion /\n crearToken(PUNCT)"];
@@ -38,39 +36,32 @@ digraph scanner {
     // Identificadores
     fueraToken -> identificador [label = "[A-Za-z_]"];
     identificador -> identificador [label = "[A-Za-z0-9_]"];
-    identificador -> finIdentificador [label = "[^A-Za-z0-9_]"];
+    identificador -> finIdentificador [label = "[^A-Za-z0-9_] / ungetc(char, stdin)"];
     finIdentificador -> reservada [label = "compare()=true"];
-    finIdentificador -> fueraToken [label = "compare()=false / ungetc(char, stdin) ; crearToken(IDENT)"];
-    reservada -> fueraToken [label = "ungetc(char, stdin)"];
+    finIdentificador -> fueraToken [label = "compare()=false / crearToken(IDENTIFICADOR)"];
+    reservada -> fueraToken [label = "ε"];
 
     // Cadenas
     fueraToken -> cadenaLiteral [label = "[\"]"];
-    cadenaLiteral -> escape [label = "[\\\\]"];
-    escape -> cadenaLiteral;
-    cadenaLiteral -> fueraToken [label = "[\"]"];
+    cadenaLiteral -> escape [label = "[\\]"];
+    escape -> cadenaLiteral [label = "ε"];
+    cadenaLiteral -> fueraToken [label = "[\"] / crearToken(CADENA)"];
 
     // Numeros
-    fueraToken -> numero [label = "[0-9]"];
-    numero -> numero [label = "[0-9]"];
-    numero -> fueraToken [label = "[^0-9] / ungetc(char, stdin)"];
-
-    // Menos -> operador o numero negativo
-    fueraToken -> menos [label = "[-]"];
-    menos -> operador [label = "isOperation()=true"];
-    menos -> numero [label = "isOperation()=false"];
+    fueraToken -> numero [label = "^([-']?[0-9]+)$"];
+    numero -> fueraToken [label = "ε"];
 
     // Igual -> asignacion o comparacion
     fueraToken -> igual [label = "[=]"];
-    igual -> comparacion [label = "[=]"];
+    igual -> operador [label = "[=]"];
     igual -> asignacion [label = "[^=] / ungetc(char, stdin)"];
-    comparacion -> fueraToken [label = "[ε]"];
-    asignacion -> fueraToken [label = "[ε]"];
+    asignacion -> fueraToken [label = "ε"];
 
     // Otros operadores
-    fueraToken -> operador [label = "[+*/%<>!&|^]"];
-    operador -> fueraToken [label = "[ε]"];
+    fueraToken -> operador [label = "[(){}[]+*/%<>!&|^]"];
+    operador -> fueraToken [label = "ε"];
 
     // Puntuacion
-    fueraToken -> puntuacion [label = "[(){}\\[\\];,.:?]"];
-    puntuacion -> fueraToken [label = "[ε]"];
+    fueraToken -> puntuacion [label = "[;,.:?]"];
+    puntuacion -> fueraToken [label = "ε"];
 }
