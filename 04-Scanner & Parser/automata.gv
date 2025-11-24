@@ -1,0 +1,33 @@
+digraph scanner {
+    nodesep=1.0;
+    ranksep=1.8;
+    rankdir=LR;
+    node [shape=circle, width=2.0, fontsize=20];
+
+    fueraToken           [label = "-Fuera de token /\n getchar()"];
+    EOF                  [label = "Token EOF /\n crearTokenEOF()"];
+    identificador        [label = "Identificador /\n crearTokenIdentificador()"];
+    finIdentificador     [label = "Fin identificador"];
+    literalNumerico      [label = "Literal numerico /\n crearTokenLiteral()"];
+    literalCadena        [label = "Literal cadena /\n crearTokenLiteral()"];
+    operador             [label = "Operador /\n crearTokenOperador()"];
+    palabraReservada     [label = "Palabra reservada /\n crearTokenOperador()"];    
+    error                [label = "Error "]; 
+
+    fueraToken -> fueraToken                [label = "['  ', \\t, \\n, \\r]"];
+    fueraToken -> EOF                       [label = "[EOF]"];
+    fueraToken -> identificador             [label = "[A-Za-z_]"];
+    identificador -> finIdentificador       [label = "[A-Za-z_]"];
+    finIdentificador -> fueraToken          [label = "ε"];
+    EOF -> fueraToken                       [label = "ε"];
+    fueraToken -> literalNumerico           [label = "[0-9]"];
+    fueraToken -> literalCadena             [label = "[\"]"];
+    literalNumerico -> fueraToken           [label = "ε"];
+    literalCadena -> fueraToken             [label = "[\"]"];
+    fueraToken -> operador                  [label = "[(,),[,],+,-,*,/,{,},>,<,=,;]"];
+    operador -> fueraToken                  [label = "ε"];
+    finIdentificador -> palabraReservada    [label = "tipoToken == esTipoKeyword()"];
+    palabraReservada -> fueraToken          [label = "ε"];
+    fueraToken -> error                     [label = "ε"];
+    error -> fueraToken                     [label = "ε"];
+}

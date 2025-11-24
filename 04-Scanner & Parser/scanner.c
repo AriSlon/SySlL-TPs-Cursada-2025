@@ -27,6 +27,45 @@ static inline bool esCaracter(int c) {
     return mayuscula || minuscula || c == '_';
 }
 
+static TipoToken charATipoToken(int c) {
+    if(c == '(') {
+        c = getchar();
+        if(c == ')')
+            return PARENTESIS;
+        ungetc(c, stdin);
+        return PARENTESIS_IZQ;
+    }
+
+    switch (c) {
+        case ')': return PARENTESIS_DER;
+        case '[': return CORCHETE_IZQ;
+        case ']': return CORCHETE_DER;
+        case '+': return SUMA;
+        case '-': return RESTA;
+        case '*': return ASTERISCO;
+        case '/': return DIVISION;
+        case '{': return LLAVE_IZQ;
+        case '}': return LLAVE_DER;
+        case '>': return MAYOR;
+        case '<': return MENOR;
+        case '=': return ASIGNACION;
+        case ';': return CENTINELA;
+        default: return ERROR;
+    }
+}
+
+static Token TokenRestoDeCasos(int c) {
+    Token token = { 0 };
+    token.tipoToken = charATipoToken(c);
+
+    token.valor.texto[0] = '-';
+    
+    token.lexema[0] = c;
+    if(token.tipoToken == PARENTESIS)
+        token.lexema[1] = ')';
+
+    return token;
+}
 
 Token getNextToken(){
     Token token = { 0 };
@@ -51,4 +90,6 @@ Token getNextToken(){
     if(esNumero(c) || c == '\'')
         return TokenLiteral(c);
     return TokenRestoDeCasos(c);
-}   
+} 
+
+
