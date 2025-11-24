@@ -7,21 +7,21 @@ digraph scanner {
     fueraToken           [label = "-Fuera de token /\n getchar()"];
     EOF                  [label = "+Token EOF /\n crearTokenEOF()"];
     
-    identificador        [label = "Identificador /\n ε"];
+    identificador        [label = "Identificador /\n getchar()"];
     finIdentificador     [label = "Fin identificador /\n esTipoKeyword()"];
     palabraReservada     [label = "Palabra reservada /\n crearTokenOperador()"];
     
-    literalNumerico      [label = "Literal numerico /\n crearTokenLiteral()"];
+    literalNumerico      [label = "Literal numerico /\n getchar()"];
     operador             [label = "Operador /\n getchar()"];
     parentesis           [label = "Parentesis /\n getchar()"]
     error                [label = "Error /\n crearTokenError()"]; 
 
     // Fuera de token
-    fueraToken -> fueraToken                [label = "[' ', \\t, \\n, \\r] /\n ε"];
+    fueraToken -> fueraToken                [label = "[ \\t\\n\\r] /\n ε"];
     fueraToken -> EOF                       [label = "[EOF] /\n ε"];
     fueraToken -> identificador             [label = "[A-Za-z_] /\n ε"];
     fueraToken -> literalNumerico           [label = "[0-9'] /\n ε"];
-    fueraToken -> operador                  [label = "[(, ), [, ], +, -, *, /, {, }, >, <, =, ;] /\n ε"];
+    fueraToken -> operador                  [label = "[()\[\]\+\-\*\/\{\}><=;] /\n ε"];
     fueraToken -> error                     [label = "ε /\n ε"];
 
     // Identificador
@@ -37,7 +37,7 @@ digraph scanner {
 
     // Literal numerico
     literalNumerico -> literalNumerico      [label = "[0-9] /\n ε"];
-    literalNumerico -> literalNumerico      [label = ".' /\n ε"]
+    literalNumerico -> literalNumerico      [label = ".^' /\n ε"]
     literalNumerico -> fueraToken           [label = "ε /\n ungetc(c, stdin)"];
     
     // operador
@@ -48,5 +48,5 @@ digraph scanner {
     parentesis -> fueraToken                [label = ") /\n crearTokenParentesis()"]
     parentesis -> fueraToken                [label = "ε /\n ungetc(c, stdin), crearTokenParIzq()"]
     
-    error -> fueraToken                     [label = "ε /\n ε"];
+    error -> fueraToken                     [label = "ε /\n crearTokenError()"];
 }

@@ -13,12 +13,12 @@ parser.o: parser.c token.h
 	@gcc -c parser.c
 
 clean:
-	rm -f *.o scanner
+	rm -f *.o
 
 all: scanner
 
 run: scanner
-	./scanner.exe < ejemplo.c > res.txt
+	./scanner.exe < ejemplo.c > res.c
 
 automata:
 	dot -Tsvg automata.gv > grafico.svg
