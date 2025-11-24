@@ -3,52 +3,50 @@
 ## Autores
 
 - **Integrante 1**
-- **Nombre:** Roger
-- **Apellido:** Caceres
-- **Legajo:** 204.742-1
-- **Usuario GitHub:** roger-caceres10
+  - **Nombre:** Roger
+  - **Apellido:** Caceres
+  - **Legajo:** 204.742-1
+  - **Usuario GitHub:** roger-caceres10
   
 - **Integrante 2**
-- **Nombre:** Juan Diego
-- **Apellido:** Cony
-- **Legajo:** 220.804-0
-- **Usuario GitHub:** JuanDiegoCony
+  - **Nombre:** Juan Diego
+  - **Apellido:** Cony
+  - **Legajo:** 220.804-0
+  - **Usuario GitHub:** JuanDiegoCony
   
 - **Integrante 3**
-- **Nombre:** Francisco
-- **Apellido:** Garcia Arraya
-- **Legajo:** 220.821-0
-- **Usuario GitHub:** FGarciaAraya
+  - **Nombre:** Francisco
+  - **Apellido:** Garcia Arraya
+  - **Legajo:** 220.821-0
+  - **Usuario GitHub:** FGarciaAraya
   
 - **Integrante 4**
-- **Nombre:** Tomas
-- **Apellido:** Rimasa
-- **Legajo:** 222.640-6
-- **Usuario GitHub:** TomasRimasa
+  - **Nombre:** Tomas
+  - **Apellido:** Rimasa
+  - **Legajo:** 222.640-6
+  - **Usuario GitHub:** TomasRimasa
   
 - **Integrante 5**
-- **Nombre:** Joaquin
-- **Apellido:** Santa Cruz
-- **Legajo:** 220.878-7
-- **Usuario GitHub:** Joaquinsanta
+  - **Nombre:** Joaquin
+  - **Apellido:** Santa Cruz
+  - **Legajo:** 220.878-7
+  - **Usuario GitHub:** Joaquinsanta
   
 - **Integrante 6**
-- **Nombre:** Ariel
-- **Apellido:** Slonimsqui  
-- **Legajo:** 222.715-0
-- **Usuario GitHub:** AriSlon
+  - **Nombre:** Ariel
+  - **Apellido:** Slonimsqui  
+  - **Legajo:** 222.715-0
+  - **Usuario GitHub:** AriSlon
 
 ## TP 04 Scanner & Parser de Declaraciones en C
 
-## Parte 1 - Scanner
-
-## Enunciado
 
 ### Objetivo
 
-Construir un scanner (analizador lexico) capaz de detectar y categorizar correctamente los tokens relevantes en declaraciones simples del lenguaje C.  
-El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/tokens necesarios para el analisis posterior.
-El parser trabaja sobte el nivel sintactico, analizando la estructura de los tokens para ver si cumplen con la especificacion.  
+- Construir un scanner (analizador lexico) capaz de detectar y categorizar correctamente los tokens relevantes en declaraciones simples del lenguaje C.
+- Construir un parser (analizador sintactico) capaz de tomar los Tokens provistos por el Scanner y verificar si siguen las reglas de la gramática del lenguaje.
+- El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/tokens necesarios para el analisis posterior.
+- El parser trabaja sobre el nivel sintactico, analizando la estructura de los tokens para ver si cumplen con la especificacion.  
 
 ### Tokens que reconoce el Scanner
 
@@ -62,12 +60,12 @@ El parser trabaja sobte el nivel sintactico, analizando la estructura de los tok
 #### Lenguaje natural
 
 La idea general del algoritmo consiste en un estado inicial por el cual, dependiendo del caracter que se lee, se van derivando los diferentes lexemas a cada estado.
-A nivel codigo, esta derivacion se realiza en la funicon crearToken(char), con una estructura switch case y algunos condicionales if.
+A nivel codigo, esta derivacion se realiza a travez de una cadena de ifs dentro de la funcion getNextToken().
 
 #### Automata
 
 Diseñamos la maquina de estados de forma teorica, hicimos el digrafo de los estados con sus respectivas transiciones y especificamos la maquina.
-Definimos el automata mediante la n-upla:
+Definimos el automata mediante la 5-upla:
 
 Q = 
 ```
@@ -192,13 +190,23 @@ direct_dcl:
 
 como se puede observar en casi todos los casos el BNF es recursivo
 
+### Contenido de Archivos
+
+- **scanner.c** -> Funcionalidades del analizador lexico.
+- **token.h** -> Tipos de token que reconoce el scanner, estructura Token y prototipo de funciones compartidas.
+- **parser.c** -> Funcionalidades del analizador sintactico.
+- **main.c** -> Codigo que da inicio al flujo del sistema.
+- **ejemplo.c** -> Codigo de testeo para probar las funcionaliudades del programa.
+- **Makefile** -> Compilacion y Automatizacion de procesos.
+- **automata.gv** -> Codigo del diagrama del automata finito.
+- 
 ### Especificacion Makefile
 
-En nuestra implementacion utilizamos un Makefile que automatiza los procesos
+En nuestra implementacion utilizamos un Makefile que automatiza los procesos.
 
 #### Comandos
 
-`all`compila el scanner
-`clean` limpia todos los archivos .o de la carpeta
-`run`ejecuta el scanner con el codigo de ejemplo y guarda el resultado en res.c
-`automata` en caso de tener dot, crea una imagen .svg del automata realizado y la guarda en grafico.svg
+- `all`compila el scanner
+- `clean` limpia todos los archivos .o de la carpeta
+- `run` ejecuta el scanner con el codigo de ejemplo y guarda el resultado en res.c
+- `automata` en caso de tener dot, crea una imagen .svg del automata realizado y la guarda en grafico.svg
