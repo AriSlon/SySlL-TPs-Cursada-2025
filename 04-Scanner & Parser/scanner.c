@@ -115,8 +115,21 @@ static Token TokenRestoDeCasos(int c) {
     return token;
 }
 
-Token getNextToken(){
+static Token TokenEOF() {
+    
     Token token = { 0 };
+
+    token.tipoToken = ERROR;
+    token.valor.literal = -1;
+    token.lexema[0] = 'E';
+    token.lexema[1] = 'O';
+    token.lexema[2] = 'F';
+
+    return token;
+}
+
+Token getNextToken(){
+
     char c = getchar();
     
     // se ignoran los tabs, espacios y salto de lineas
@@ -124,12 +137,7 @@ Token getNextToken(){
         c = getchar();
 
     if(c == EOF){
-        token.tipoToken = ERROR;
-        token.valor.literal = -1;
-        token.lexema[0] = 'E';
-        token.lexema[1] = 'O';
-        token.lexema[2] = 'F';
-        return token;
+        return TokenEOF();
     }
     int a['a'] = {0};
 
