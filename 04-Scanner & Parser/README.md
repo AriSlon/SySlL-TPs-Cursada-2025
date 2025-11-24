@@ -56,14 +56,6 @@ El scanner trabaja sobre el nivel lexico, identificando y separando los lexemas/
 - **Asignacion**: caracter de asignacion (`=`)
 - **Punctuators**: simbolos de puntuacion que delimitan/estructuran la declaracion (`;`).
 
-## Resolucion
-
-### Archivos Principales
-- **Makefile** -> Compilacion y Automatizacion de procesos
-- **scanner.c** -> Funciones vinculadas a la funcionalidad propia del scanner
-- **token.c** -> Codigo con todo el manejo de los tokens 
-- **automata.gv** -> Codigo del diagrama del automata finito
-- **contrato.h** -> Archivo que une los archivos .c
 
 ### Especificacion
 
@@ -82,45 +74,32 @@ Q = {
     fueraToken,
     identificador, 
     finIdentificador, 
-    reservada, 
+    palabraReservada, 
     cadenaLiteral, 
-    escape, 
-    numero, 
-    igual, 
-    asignacion, 
+    literalNumerico, 
     operador, 
-    puntuacion, 
-    eof 
+    eof,
+    error
 }
 
 $\Sigma_I$ = { 
     EOF, 
-    [ \\t\\n], 
+    ['  ', \\t, \\n, \\r], 
     [A-Za-z_],
     [A-Za-z0-9_],
-    [^A-Za-z0-9_],
-    `compare()=true`,
-    `compare()=false`,
+    `tipoToken==esTipoKeyword()`,
     ε,
     ["],
-    [\\],
-    ^([-']?[0-9]+)$,
-    [=],
-    [^=],
-    [(){}[]+*/%<>!&|^],
-    [;,.:?] 
+    [0;9],
+    [(,),[,],+,-,*,/,{,},>,<,=,;]
 } 
 
 $\Sigma_O$ = {
     getchar(),
-    ungetc(char, stdin),
-    crearToken(KEYWORD),
-    crearToken(LITERAL),
-    crearToken(ASIGNACION),
-    crearToken(OPERADOR),
-    crearToken(PUNCT),
-    crearToken(IDENTIFICADOR),
-    crearToken(CADENA)
+    crearTokenEOF(),
+    crearTokenIdentificador(),
+    crearTokenLiteral(),
+    crearTokenOperador()
 }
 
 $Q_0 \in Q$ = {fueraToken}
@@ -129,26 +108,40 @@ $F \in Q$ = {eof}
 
 δ: Q × $\Sigma_I$ → Q es la función de transición (tabla 1)  
 λ: Q × $\Sigma_I$ → Σ₀ es la función de salida (tabla 2)  
-δ₀: Q → Σ₀ → es lafunción de entrada (tabla 3)  
+δ₀: Q → Σ₀ → es la función de entrada (tabla 3)  
 
 
+---
 
-## Tabla 1: Entradas δ₀: Q → Σ₀
+## Tabla 1: Transiciones δ: Q × Σ → Q (estado siguiente)
 
-| Estado | Acción de entrada |
-|:--------|:------------------|
-|fueraToken|getchar()|
-|identificador|getchar()|
-|finIdentificador|-|
-|reservada|crearToken(KEYWORD)|
-|cadenaLiteral|getchar()|
-|escape|getchar()|
-|numero|crearToken(LITERAL)|
-|igual|getchar()|
-|asignacion|crearToken(ASIGNACION)|
-|operador|crearToken(OPERADOR)|
-|puntuacion|crearToken(PUNCT)|
-|eof|-|
+| Estado | EOF| ['  ', \\t, \\n, \\r]| [A-Za-z_] | [A-Za-z0-9_] | tipoToken==esTipoKeyword() |  ε |  ["] | [0;9] |   [(,),[,],+,-,*,/,{,},>,<,=,;] | 
+|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+|fueraToken|eof|fueraToken|identificador|-|-|error|cadenaLiteral|literalNumerico|operador|
+|identificador|-|-|-|finIdentificador|-|-|-|-|-|
+|finIdentificador|-|-|-|-|palabraReservada|fueraToken|-|-|-|
+|palabraReservada|-|-|-|-|-|fueraToken|-|-|-|
+|cadenaLiteral|-|-|-|-|-|-|fueraToken|-|-|
+|literalNumerico|-|-|-|-|-|fueraToken|-|-|-|
+|operador|-|-|-|-|-|fueraToken|-|-|-|
+|eof |-|-|-|-|-|-|-|-|-|
+|error|-|-|-|-|-|fueraToken|-|-|-|
+
+## Tabla 2: Acciones λ: Q × Σ → Σ₀
+
+| Estado | EOF| ['  ', \\t, \\n, \\r]| [A-Za-z_] | [A-Za-z0-9_] | tipoToken==esTipoKeyword() |  ε |  ["] | [0;9] |   [(,),[,],+,-,*,/,{,},>,<,=,;] | 
+|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+|fueraToken|-|-|-|-|-|-|-|-|-|
+|identificador|-|-|-|-|-|-|-|-|-|
+|finIdentificador|-|-|-|-|-|-|-|-|-|
+|palabraReservada|-|-|-|-|-|-|-|-|-|
+|cadenaLiteral|-|-|-|-|-|-|-|-|-|
+|literalNumerico|-|-|-|-|-|-|-|-|-|
+|operador|-|-|-|-|-|-|-|-|-|
+|eof |-|-|-|-|-|-|-|-|-|
+|error|-|-|-|-|-|-|-|-|-|
+---
+
 
 #### RegEx
 
