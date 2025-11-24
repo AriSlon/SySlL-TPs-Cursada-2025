@@ -210,3 +210,43 @@ En nuestra implementacion utilizamos un Makefile que automatiza los procesos.
 - `clean` limpia todos los archivos .o de la carpeta
 - `run` ejecuta el scanner con el codigo de ejemplo y guarda el resultado en res.c
 - `automata` en caso de tener dot, crea una imagen .svg del automata realizado y la guarda en grafico.svg
+
+## Resultado
+El contenido de res.c que contiene nuestra implementacion de un descriptor de declaraciones nos queda de la siguiente manera:
+
+```
+int f();
+// f: funcion que retorna puntero a int
+
+int (pf)();
+// pf: puntero a funcion que retorna int
+
+void comp();
+// comp: funcion que retorna puntero a void
+
+void (comp)();
+// comp: puntero a funcion que retorna void
+
+char *argv;
+// argv: puntero a puntero a char
+
+int (daytab)[13];
+// daytab: puntero a arreglo de 13 int
+
+int daytab[13];
+// daytab: arreglo de 13 punteros a int
+
+char ((x())[])();
+// x: funcion que retorna puntero a arreglo de punteros a funciones que retornan char
+
+char ((*x[3])())[5];
+// x: arreglo de 3 punteros a funciones que retornan punteros a arreglos de 5 char
+```
+
+## Conclusiones:
+
+Con este trabajo pudimos comprender en mayor profundidad el funcionamiento interno de un compilador, especialmente en lo referido al análisis léxico y sintáctico.
+La implementación del scanner nos permitió entender de manera concreta cómo se lleva a cabo la tokenización, para lo cual diseñamos nuestra propia estructura de Token, que fue evolucionando a lo largo del desarrollo hasta llegar a una versión más robusta y adecuada a nuestras necesidades.
+Por su parte, el desarrollo del parser nos ayudó a visualizar cómo se construye el árbol de derivación de las declaraciones y cómo se van aplicando las reglas gramaticales durante el análisis sintáctico. 
+Para esta parte tomamos como referencia el capítulo 5.12 del libro El Lenguaje de Programación C de Kernighan y Ritchie (sobre “declaraciones complicadas”), adaptándolo a nuestra propia estructura de token y a los requisitos del trabajo práctico.
+
