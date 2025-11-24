@@ -27,6 +27,54 @@ static inline bool esCaracter(int c) {
     return mayuscula || minuscula || c == '_';
 }
 
+static Token TokenIdentificador(int c) {
+    Token token = { 0 }; 
+    
+    int contador = 0;
+    while((esNumero(c) || esCaracter(c)) && contador < 63){
+        token.lexema[contador++] = c;
+        c = getchar();
+    }
+    if(contador > 62) while(esNumero(c) || esCaracter(c)) c = getchar();
+    ungetc(c, stdin);
+
+    token.tipoToken = esTipoKeyword(token.lexema);
+
+    if(token.tipoToken == IDENTIFICADOR)
+        strncpy(token.valor.texto, token.lexema, CaracteresMaximos);
+    else
+        token.valor.texto[0] = '-';
+    return token;
+}
+
+static Token TokenLiteral(int c){
+    Token token = { 0 };
+    token.tipoToken = LITERAL;
+
+    if(c == '\''){
+        c = getchar();
+        token.valor.literal = c;
+        getchar();  // retirar el ' faltante
+        token.lexema[0] = '\'';
+        token.lexema[1] = c;
+        token.lexema[0] = '\'';
+        return token;
+    }
+
+    int contador = 0;
+    for(; esNumero(c) && contador < 63;){
+        token.lexema[contador++] = c;
+        c = getchar();
+    }
+    if(contador > 62) while(esNumero(c)) c = getchar();
+
+    ungetc(c, stdin);
+    token.valor.literal = atoi(token.lexema);
+
+    return token;
+}
+
+
 static TipoToken charATipoToken(int c) {
     if(c == '(') {
         c = getchar();
@@ -92,4 +140,86 @@ Token getNextToken(){
     return TokenRestoDeCasos(c);
 } 
 
+static const char* tipoTokenAString(TipoToken t) {
+    switch (t) {
+        case ERROR: return "ERROR";
+        case IDENTIFICADOR: return "IDENTIFICADOR";
+        case LITERAL: return "LITERAL";
 
+        case AUTO: return "AUTO";
+        case BOOL: return "BOOL";
+        case BREAK: return "BREAK";
+        case CASE: return "CASE";
+        case CHAR: return "CHAR";
+        case CONST: return "CONST";
+        case CONTINUE: return "CONTINUE";
+        case DEFAULT: return "DEFAULT";
+        case DO: return "DO";
+        case DOUBLE: return "DOUBLE";
+        case ELSE: return "ELSE";
+        case ENUM: return "ENUM";
+        case EXTERN: return "EXTERN";
+        case FLOAT: return "FLOAT";
+        case FOR: return "FOR";
+        case GOTO: return "GOTO";
+        case IF: return "IF";
+        case INT: return "INT";
+        case INLINE: return "INLINE";
+        case LONG: return "LONG";
+        case RETURN: return "RETURN";
+        case SHORT: return "SHORT";
+        case SIGNED: return "SIGNED";
+        case SIZEOF: return "SIZEOF";
+        case STATIC: return "STATIC";
+        case STRUCT: return "STRUCT";
+        case SWITCH: return "SWITCH";
+        case TYPEDEF: return "TYPEDEF";
+        case UNION: return "UNION";
+        case UNSIGNED: return "UNSIGNED";
+        case VOID: return "VOID";
+        case WHILE: return "WHILE";
+
+        case PARENTESIS: return "PARENTESIS";
+        case PARENTESIS_IZQ: return "PARENTESIS_IZQ";
+        case PARENTESIS_DER: return "PARENTESIS_DER";
+        case CORCHETE_IZQ: return "CORCHETE_IZQ";
+        case CORCHETE_DER: return "CORCHETE_DER";
+        case SUMA: return "SUMA";
+        case RESTA: return "RESTA";
+        case ASTERISCO: return "ASTERISCO";
+        case DIVISION: return "DIVISION";
+        case LLAVE_IZQ: return "LLAVE_IZQ";
+        case LLAVE_DER: return "LLAVE_DER";
+        case MAYOR: return "MAYOR";
+        case MENOR: return "MENOR";
+        case ASIGNACION: return "ASIGNACION";
+        case CENTINELA: return "CENTINELA";
+
+        default: return "TOKEN_DESCONOCIDO";
+    }
+}
+
+void printToken(Token token) {
+    printf("(%s, ", tipoTokenAString(token.tipoToken));
+
+    switch(token.tipoToken){
+    case LITERAL:
+    case ERROR:
+        printf("%lld", token.valor.literal);
+        break;
+    case PARENTESIS:
+    case IDENTIFICADOR:
+        printf("%s", token.valor.texto);
+        break;
+    default:
+        if(esTipoKeyword(token.lexema))
+            printf("%s", token.valor.texto);
+        else
+            printf("%c", token.valor.literal);
+        break;
+    }
+    
+    printf(", %s ) ", token.lexema);
+    if(token.tipoToken == CENTINELA)
+        putchar('\n');
+        }
