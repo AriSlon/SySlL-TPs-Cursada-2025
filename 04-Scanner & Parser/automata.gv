@@ -5,29 +5,48 @@ digraph scanner {
     node [shape=circle, width=2.0, fontsize=20];
 
     fueraToken           [label = "-Fuera de token /\n getchar()"];
-    EOF                  [label = "Token EOF /\n crearTokenEOF()"];
-    identificador        [label = "Identificador /\n crearTokenIdentificador()"];
-    finIdentificador     [label = "Fin identificador"];
+    EOF                  [label = "+Token EOF /\n crearTokenEOF()"];
+    
+    identificador        [label = "Identificador /\n ε"];
+    finIdentificador     [label = "Fin identificador /\n esTipoKeyword()"];
+    palabraReservada     [label = "Palabra reservada /\n crearTokenOperador()"];
+    
     literalNumerico      [label = "Literal numerico /\n crearTokenLiteral()"];
-    literalCadena        [label = "Literal cadena /\n crearTokenLiteral()"];
-    operador             [label = "Operador /\n crearTokenOperador()"];
-    palabraReservada     [label = "Palabra reservada /\n crearTokenOperador()"];    
-    error                [label = "Error "]; 
+    operador             [label = "Operador /\n getchar()"];
+    parentesis           [label = "Parentesis /\n getchar()"]
+    error                [label = "Error /\n crearTokenError()"]; 
 
-    fueraToken -> fueraToken                [label = "['  ', \\t, \\n, \\r]"];
-    fueraToken -> EOF                       [label = "[EOF]"];
-    fueraToken -> identificador             [label = "[A-Za-z_]"];
-    identificador -> finIdentificador       [label = "[A-Za-z_]"];
-    finIdentificador -> fueraToken          [label = "ε"];
-    EOF -> fueraToken                       [label = "ε"];
-    fueraToken -> literalNumerico           [label = "[0-9]"];
-    fueraToken -> literalCadena             [label = "[\"]"];
-    literalNumerico -> fueraToken           [label = "ε"];
-    literalCadena -> fueraToken             [label = "[\"]"];
-    fueraToken -> operador                  [label = "[(,),[,],+,-,*,/,{,},>,<,=,;]"];
-    operador -> fueraToken                  [label = "ε"];
-    finIdentificador -> palabraReservada    [label = "tipoToken == esTipoKeyword()"];
-    palabraReservada -> fueraToken          [label = "ε"];
-    fueraToken -> error                     [label = "ε"];
-    error -> fueraToken                     [label = "ε"];
+    // Fuera de token
+    fueraToken -> fueraToken                [label = "[' ', \\t, \\n, \\r] /\n ε"];
+    fueraToken -> EOF                       [label = "[EOF] /\n ε"];
+    fueraToken -> identificador             [label = "[A-Za-z_] /\n ε"];
+    fueraToken -> literalNumerico           [label = "[0-9'] /\n ε"];
+    fueraToken -> operador                  [label = "[(, ), [, ], +, -, *, /, {, }, >, <, =, ;] /\n ε"];
+    fueraToken -> error                     [label = "ε /\n ε"];
+
+    // Identificador
+    identificador -> identificador          [label = "[a-zA-Z0-9_] /\n ε"];
+    identificador -> finIdentificador       [label = "ε /\n ungetc(c, stdin)"];
+
+    // Fin identificador
+    finIdentificador -> fueraToken          [label = "false /\n crearTokenIdentificador()"];
+    finIdentificador -> palabraReservada    [label = "true /\n crearTokenKeyword()"];
+
+    // Palabra reservada
+    palabraReservada -> fueraToken          [label = "ε /\n ε"];
+
+    // Literal numerico
+    literalNumerico -> literalNumerico      [label = "[0-9] /\n ε"];
+    literalNumerico -> literalNumerico      [label = ".' /\n ε"]
+    literalNumerico -> fueraToken           [label = "ε /\n ungetc(c, stdin)"];
+    
+    // operador
+    operador -> parentesis                  [label = "( /\n ε"]
+    operador -> fueraToken                  [label = "ε /\n ungetc(c, stdin), crearTokenOperador()"];
+
+    // parentesis
+    parentesis -> fueraToken                [label = ") /\n crearTokenParentesis()"]
+    parentesis -> fueraToken                [label = "ε /\n ungetc(c, stdin), crearTokenParIzq()"]
+    
+    error -> fueraToken                     [label = "ε /\n ε"];
 }
