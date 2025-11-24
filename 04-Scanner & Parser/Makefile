@@ -1,17 +1,16 @@
-CC = gcc
 OBJ = main.o scanner.o parser.o
 
 scanner: $(OBJ)
-	$(CC) $(OBJ) -o scanner
+	@gcc $(OBJ) -o scanner
 
 main.o: main.c token.h
-	$(CC) -c main.c
+	@gcc -c main.c
 
 scanner.o: scanner.c token.h
-	$(CC) -c scanner.c
+	@gcc -c scanner.c
 
 parser.o: parser.c token.h
-	$(CC) -c parser.c
+	@gcc -c parser.c
 
 clean:
 	rm -f *.o scanner
@@ -20,3 +19,6 @@ all: scanner
 
 run: scanner
 	./scanner.exe < test.c > res.txt
+
+automata:
+	dot -Tsvg automata.gv > grafico.svg
