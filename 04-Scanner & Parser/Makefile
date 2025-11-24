@@ -18,7 +18,7 @@ clean:
 all: scanner
 
 run: scanner
-	./scanner.exe < test.c > res.txt
+	./scanner.exe < ejemplo.c > res.txt
 
 automata:
 	dot -Tsvg automata.gv > grafico.svg
