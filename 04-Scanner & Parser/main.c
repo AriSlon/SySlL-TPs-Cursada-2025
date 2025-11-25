@@ -1,6 +1,5 @@
-#include "token.h"
+#include "parser.h"
 
 int main(){
     ut();
-    return 0;
 }
