@@ -145,7 +145,7 @@ static void direct_dcl() {
         
         // direct_dcl[optional size]
         case CORCHETE_IZQ:
-            char buffer[64];
+            {char buffer[64];
             proximoToken();
             if(token.tipoToken == LITERAL){
                 if(plural)
@@ -166,7 +166,7 @@ static void direct_dcl() {
                 return;
             }
 
-            strcat(buffer_salida, buffer);
+            strcat(buffer_salida, buffer);}
             break;
         default:
             return;

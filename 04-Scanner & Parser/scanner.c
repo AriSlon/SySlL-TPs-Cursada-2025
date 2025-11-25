@@ -1,6 +1,6 @@
 #include "token.h"
 
-static const char *palabrasReservadas[] = {
+static const char *palabrasClaves[] = {
     "auto", "bool", "break", "case", "char", "const", "continue", 
     "default", "do", "double", "else", "enum", "extern", 
     "float", "for", "goto", "if", "int", "inline", "long", 
@@ -8,14 +8,19 @@ static const char *palabrasReservadas[] = {
     "struct", "switch", "typedef", "union", "unsigned", 
     "void", "while",
 };
-const int cantidadPalabrasReservadas = sizeof(palabrasReservadas) / sizeof(palabrasReservadas[0]);
+const int cantidadPalabrasClaves = sizeof(palabrasClaves) / sizeof(palabrasClaves[0]);
+
+static const char operadores[] = {
+    ')', '[', ']', '+', '-', '*', '/', '{', '}', '>', '<', '=', ';'
+};
+const int cantidadOperadores = sizeof(operadores) / sizeof(operadores[0]);
 
 TipoToken esTipoKeyword(char* string) {
     // sabiendo que los valores de los enum son ascendentes y empiezan en 0,
     // y la lista de palabras reservas esta en el mismo orden que en el enum
     // a pero el enum tiene 3 elementos iniciales
-    for (int i = 0; i < cantidadPalabrasReservadas; i++) 
-        if (strcmp(string, palabrasReservadas[i]) == 0)            
+    for (int i = 0; i < cantidadPalabrasClaves; i++) 
+        if (strcmp(string, palabrasClaves[i]) == 0)            
             return i + 3;
     return IDENTIFICADOR;
 }
@@ -83,23 +88,11 @@ static TipoToken charATipoToken(int c) {
         ungetc(c, stdin);
         return PARENTESIS_IZQ;
     }
-
-    switch (c) {
-        case ')': return PARENTESIS_DER;
-        case '[': return CORCHETE_IZQ;
-        case ']': return CORCHETE_DER;
-        case '+': return SUMA;
-        case '-': return RESTA;
-        case '*': return ASTERISCO;
-        case '/': return DIVISION;
-        case '{': return LLAVE_IZQ;
-        case '}': return LLAVE_DER;
-        case '>': return MAYOR;
-        case '<': return MENOR;
-        case '=': return ASIGNACION;
-        case ';': return CENTINELA;
-        default: return ERROR;
-    }
+    for (int i = 0; i < cantidadOperadores; i++) 
+        if (c == operadores[i])            
+            //Hacemos lo mismo que con las palabras claves pero con los operadores.
+            return i + 37;
+    return ERROR; 
 }
 
 static Token TokenRestoDeCasos(int c) {
